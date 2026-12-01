@@ -1241,6 +1241,10 @@
       user-select: none
     }
 
+    .diagram-board-wrap.zooming {
+      cursor: zoom-in
+    }
+
     .diagram-board {
       position: relative;
       width: 1400px;
@@ -1250,6 +1254,13 @@
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 24px 24px;
       touch-action: none
+    }
+
+    .diagram-board-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0
     }
 
     .diagram-connections {
@@ -1286,9 +1297,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-width: 130px;
-      min-height: 64px;
-      padding: .75rem;
+      min-width: 108px;
+      min-height: 48px;
+      padding: .5rem .6rem;
       border: 2px solid #111827;
       border-radius: 12px;
       background: #ddd6fe;
@@ -1322,10 +1333,10 @@
     }
 
     .diagram-node[data-shape="decision"] {
-      width: 120px;
-      height: 120px;
-      min-width: 120px;
-      min-height: 120px;
+      width: 88px;
+      height: 88px;
+      min-width: 88px;
+      min-height: 88px;
       border-radius: 10px;
       transform: rotate(45deg)
     }
@@ -3328,20 +3339,20 @@
               <button class="cal-btn" type="button" id="diagram-redo">Redo</button>
               <button class="cal-btn" type="button" id="diagram-export">Export JSON</button>
               <button class="cal-btn cal-btn--blue" type="button" id="diagram-connect">Connect</button>
-              <button class="cal-btn" type="button" id="diagram-help-open">Help</button>
-              <button class="cal-btn" type="button" id="diagram-fullscreen">Fullscreen</button>
-              <button class="cal-btn" type="button" id="diagram-properties-toggle">Properties</button>
+              <button class="cal-btn" type="button" id="diagram-help-open" aria-label="Help" title="Help">❕</button>
+              <button class="cal-btn" type="button" id="diagram-fullscreen" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+              <button class="cal-btn" type="button" id="diagram-properties-toggle" aria-label="Properties" title="Properties">⚙️</button>
             </div>
             <div class="diagram-editor-toolbar">
               <button class="cal-btn" type="button" data-add-shape="process">+ Box</button>
-              <button class="cal-btn" type="button" data-add-shape="terminal">+ Start / End</button>
-              <button class="cal-btn" type="button" data-add-shape="decision">+ Decision</button>
               <button class="cal-btn" type="button" data-add-shape="note">+ Note</button>
             </div>
             <div class="diagram-editor" id="diagram-editor-layout">
               <div class="diagram-board-wrap">
                 <div id="diagram-board" class="diagram-board" aria-label="Diagram canvas">
-                  <svg id="diagram-connections" class="diagram-connections" viewBox="0 0 1400 900" aria-label="Diagram connections"></svg>
+                  <div class="diagram-board-inner">
+                    <svg id="diagram-connections" class="diagram-connections" viewBox="0 0 1400 900" aria-label="Diagram connections"></svg>
+                  </div>
                 </div>
               </div>
               <aside class="diagram-inspector">
@@ -3356,8 +3367,6 @@
                     <label for="diagram-node-shape">Shape</label>
                     <select id="diagram-node-shape">
                       <option value="process">Box</option>
-                      <option value="terminal">Start / End</option>
-                      <option value="decision">Decision</option>
                       <option value="note">Note</option>
                     </select>
                   </div>
@@ -3383,7 +3392,7 @@
                 </div>
                 <div class="diagram-help">
                   <strong>Quick help</strong>
-                  <div>Drag a box to move it. Drag an empty area to move around the canvas.</div>
+                  <div>Drag a box to move it. Drag an empty area to move around the canvas. Hold Control and scroll to zoom.</div>
                   <ol>
                     <li>Select <b>Connect</b>.</li>
                     <li>Select the first box.</li>
@@ -3413,7 +3422,7 @@
           </button>
           <button class="diagram-type-option" type="button" data-diagram-type="workflow">
             <strong>Workflow Diagram</strong>
-            <span>Process flow with start, actions, and decisions.</span>
+            <span>Connected sequence for process workflows.</span>
           </button>
         </div>
         <div class="diagram-dialog-actions">
@@ -3430,6 +3439,7 @@
         <ol>
           <li>Drag a box to move that box.</li>
           <li>Drag any empty part of the canvas to move the whole view.</li>
+          <li>Hold Control and scroll to zoom in or out around the pointer.</li>
           <li>Select a box to edit its name, shape, color, or comments.</li>
         </ol>
         <strong style="margin-top:1rem">Connect two boxes</strong>
@@ -3441,7 +3451,7 @@
         </ol>
         <strong style="margin-top:1rem">Create and manage</strong>
         <ol>
-          <li>Use the shape buttons to add boxes, decisions, start/end points, or notes.</li>
+          <li>Use the shape buttons to add boxes or notes.</li>
           <li>Use Duplicate or Delete in Properties.</li>
           <li>Use Undo and Redo for recent changes.</li>
         </ol>
@@ -6309,6 +6319,7 @@
       let fieldHistorySaved = false;
       let canvasWidth = 1400;
       let canvasHeight = 900;
+      let zoom = 1;
 
       function id() {
         return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
@@ -6502,10 +6513,8 @@
           name,
           type: chosenType,
           nodes: chosenType === 'workflow' ? [
-            { id: id(), text: 'Start', comment: '', shape: 'terminal', color: '#fde047', x: 80, y: 300 },
-            { id: id(), text: 'New step', comment: '', shape: 'process', color: '#c4b5fd', x: 340, y: 300 },
-            { id: id(), text: 'Decision?', comment: '', shape: 'decision', color: '#93c5fd', x: 650, y: 270 },
-            { id: id(), text: 'End', comment: '', shape: 'terminal', color: '#fde047', x: 960, y: 300 }
+            { id: id(), text: 'New step', comment: '', shape: 'process', color: '#c4b5fd', x: 80, y: 300 },
+            { id: id(), text: 'Next step', comment: '', shape: 'process', color: '#c4b5fd', x: 340, y: 300 }
           ] : [],
           edges: [],
           createdAt: now,
@@ -6573,7 +6582,7 @@
         element.style.left = `${node.x}px`;
         element.style.top = `${node.y}px`;
         element.style.background = node.color;
-        element.style.width = node.shape === 'decision' ? '120px' : '170px';
+        element.style.width = node.shape === 'decision' ? '88px' : '140px';
         if (node.id === selectedNodeId) element.classList.add('selected');
         if (node.id === connectSourceId) element.classList.add('connect-source');
         const label = document.createElement('span');
@@ -6585,16 +6594,16 @@
           if (connecting) handleConnect(node.id);
           else selectNode(node.id);
         });
-        board.appendChild(element);
+        board.querySelector('.diagram-board-inner').appendChild(element);
       }
 
       function pointFor(node) {
         const decision = node.shape === 'decision';
         return {
-          x: node.x + (decision ? 60 : 85),
-          y: node.y + (decision ? 60 : 34),
-          width: decision ? 120 : 170,
-          height: decision ? 120 : 68
+          x: node.x + (decision ? 44 : 70),
+          y: node.y + (decision ? 44 : 24),
+          width: decision ? 88 : 140,
+          height: decision ? 88 : 48
         };
       }
 
@@ -6676,20 +6685,31 @@
         editorLayout.classList.toggle('inspector-open', open);
         const button = document.getElementById('diagram-properties-toggle');
         button.setAttribute('aria-pressed', String(open));
-        button.textContent = open ? 'Hide Properties' : 'Properties';
+        button.setAttribute('aria-label', open ? 'Hide Properties' : 'Properties');
+        button.title = open ? 'Hide Properties' : 'Properties';
       }
 
       function ensureCanvasSize() {
         const diagram = activeDiagram();
         const wrap = board.parentElement;
         const padding = 360;
-        const farRight = diagram?.nodes.reduce((value, node) => Math.max(value, node.x + (node.shape === 'decision' ? 120 : 170)), 0) || 0;
-        const farBottom = diagram?.nodes.reduce((value, node) => Math.max(value, node.y + (node.shape === 'decision' ? 120 : 100)), 0) || 0;
-        canvasWidth = Math.max(1400, wrap?.clientWidth || 0, Math.ceil((farRight + padding) / 200) * 200);
-        canvasHeight = Math.max(900, wrap?.clientHeight || 0, Math.ceil((farBottom + padding) / 200) * 200);
-        board.style.width = `${canvasWidth}px`;
-        board.style.height = `${canvasHeight}px`;
+        const farRight = diagram?.nodes.reduce((value, node) => Math.max(value, node.x + (node.shape === 'decision' ? 88 : 140)), 0) || 0;
+        const farBottom = diagram?.nodes.reduce((value, node) => Math.max(value, node.y + (node.shape === 'decision' ? 88 : 80)), 0) || 0;
+        canvasWidth = Math.max(1400, canvasWidth, wrap?.clientWidth || 0, Math.ceil((farRight + padding) / 200) * 200);
+        canvasHeight = Math.max(900, canvasHeight, wrap?.clientHeight || 0, Math.ceil((farBottom + padding) / 200) * 200);
+        board.style.width = `${canvasWidth * zoom}px`;
+        board.style.height = `${canvasHeight * zoom}px`;
+        const inner = board.querySelector('.diagram-board-inner');
+        inner.style.width = `${canvasWidth}px`;
+        inner.style.height = `${canvasHeight}px`;
+        inner.style.transform = `scale(${zoom})`;
         connections.setAttribute('viewBox', `0 0 ${canvasWidth} ${canvasHeight}`);
+      }
+
+      function setCanvasSize(width, height) {
+        canvasWidth = Math.max(canvasWidth, width);
+        canvasHeight = Math.max(canvasHeight, height);
+        ensureCanvasSize();
       }
 
       function selectNode(nodeId) {
@@ -6777,8 +6797,8 @@
         if (!drag) return;
         const node = activeDiagram()?.nodes.find(item => item.id === drag.nodeId);
         if (!node) return;
-        node.x = Math.max(0, drag.nodeX + event.clientX - drag.startX);
-        node.y = Math.max(0, drag.nodeY + event.clientY - drag.startY);
+        node.x = Math.max(0, drag.nodeX + (event.clientX - drag.startX) / zoom);
+        node.y = Math.max(0, drag.nodeY + (event.clientY - drag.startY) / zoom);
         drag.moved = true;
         ensureCanvasSize();
         event.currentTarget.style.left = `${node.x}px`;
@@ -6934,8 +6954,16 @@
         const deltaX = event.clientX - pan.startX;
         const deltaY = event.clientY - pan.startY;
         if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) pan.moved = true;
-        boardWrap.scrollLeft = pan.scrollLeft - deltaX;
-        boardWrap.scrollTop = pan.scrollTop - deltaY;
+        const desiredLeft = Math.max(0, pan.scrollLeft - deltaX);
+        const desiredTop = Math.max(0, pan.scrollTop - deltaY);
+        if (desiredLeft + boardWrap.clientWidth > canvasWidth * zoom) {
+          setCanvasSize((desiredLeft + boardWrap.clientWidth + 600) / zoom, canvasHeight);
+        }
+        if (desiredTop + boardWrap.clientHeight > canvasHeight * zoom) {
+          setCanvasSize(canvasWidth, (desiredTop + boardWrap.clientHeight + 600) / zoom);
+        }
+        boardWrap.scrollLeft = desiredLeft;
+        boardWrap.scrollTop = desiredTop;
       });
       function endPan(event) {
         if (!pan || event.pointerId !== pan.pointerId) return;
@@ -6946,6 +6974,28 @@
       }
       boardWrap.addEventListener('pointerup', endPan);
       boardWrap.addEventListener('pointercancel', endPan);
+      boardWrap.addEventListener('wheel', event => {
+        if (!event.ctrlKey) return;
+        event.preventDefault();
+        const rect = boardWrap.getBoundingClientRect();
+        const offsetX = event.clientX - rect.left;
+        const offsetY = event.clientY - rect.top;
+        const canvasX = (boardWrap.scrollLeft + offsetX) / zoom;
+        const canvasY = (boardWrap.scrollTop + offsetY) / zoom;
+        const nextZoom = Math.min(2.5, Math.max(.35, zoom * (event.deltaY < 0 ? 1.1 : .9)));
+        if (Math.abs(nextZoom - zoom) < .001) return;
+        zoom = nextZoom;
+        ensureCanvasSize();
+        boardWrap.scrollLeft = canvasX * zoom - offsetX;
+        boardWrap.scrollTop = canvasY * zoom - offsetY;
+      }, { passive: false });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Control' && activeId && !editor.hidden) boardWrap.classList.add('zooming');
+      });
+      document.addEventListener('keyup', event => {
+        if (event.key === 'Control') boardWrap.classList.remove('zooming');
+      });
+      window.addEventListener('blur', () => boardWrap.classList.remove('zooming'));
       document.getElementById('diagram-help-open').addEventListener('click', () => {
         document.getElementById('diagram-help-dialog').showModal();
       });
@@ -6955,7 +7005,9 @@
       const fullscreenButton = document.getElementById('diagram-fullscreen');
       function updateFullscreenButton() {
         const full = document.fullscreenElement === editor || editor.classList.contains('is-fullscreen-fallback');
-        fullscreenButton.textContent = full ? 'Exit Fullscreen' : 'Fullscreen';
+        fullscreenButton.textContent = full ? '⛶' : '⛶';
+        fullscreenButton.setAttribute('aria-label', full ? 'Exit Fullscreen' : 'Fullscreen');
+        fullscreenButton.title = full ? 'Exit Fullscreen' : 'Fullscreen';
         fullscreenButton.setAttribute('aria-pressed', String(full));
       }
       fullscreenButton.addEventListener('click', async () => {
@@ -7001,7 +7053,7 @@
             element.querySelector('span').textContent = node.text;
             element.dataset.shape = node.shape;
             element.style.background = node.color;
-            element.style.width = node.shape === 'decision' ? '120px' : '170px';
+            element.style.width = node.shape === 'decision' ? '88px' : '140px';
           }
           renderConnections();
         });

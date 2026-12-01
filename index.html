@@ -1455,40 +1455,6 @@
       margin: 0 0 1rem
     }
 
-    .diagram-type-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .75rem;
-      margin-top: 1rem
-    }
-
-    .diagram-type-option {
-      padding: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--text);
-      font: inherit;
-      text-align: left;
-      cursor: pointer
-    }
-
-    .diagram-type-option:hover,
-    .diagram-type-option.selected {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12)
-    }
-
-    .diagram-type-option strong {
-      display: block;
-      margin-bottom: .35rem
-    }
-
-    .diagram-type-option span {
-      color: var(--muted);
-      font-size: .8rem
-    }
-
     .diagram-dialog-actions {
       display: flex;
       justify-content: flex-end;
@@ -1535,10 +1501,6 @@
     }
 
     @media (max-width: 560px) {
-      .diagram-type-grid {
-        grid-template-columns: 1fr
-      }
-
       .diagram-card-grid {
         grid-template-columns: 1fr
       }
@@ -3413,17 +3375,6 @@
         <div class="diagram-field">
           <label for="diagram-create-name">Name</label>
           <input id="diagram-create-name" type="text" maxlength="80" autocomplete="off" required>
-        </div>
-        <p style="margin:.5rem 0 0;font-weight:700">Diagram Type</p>
-        <div class="diagram-type-grid">
-          <button class="diagram-type-option selected" type="button" data-diagram-type="simple">
-            <strong>Simple Diagram</strong>
-            <span>Free layout for boxes and notes.</span>
-          </button>
-          <button class="diagram-type-option" type="button" data-diagram-type="workflow">
-            <strong>Workflow Diagram</strong>
-            <span>Connected sequence for process workflows.</span>
-          </button>
         </div>
         <div class="diagram-dialog-actions">
           <button class="cal-btn" type="button" id="diagram-create-cancel">Cancel</button>
@@ -6310,7 +6261,6 @@
       let selectedEdgeId = null;
       let connectSourceId = null;
       let connecting = false;
-      let chosenType = 'simple';
       let drag = null;
       let pan = null;
       let suppressBoardClick = false;
@@ -6347,7 +6297,7 @@
         return {
           id: value.id,
           name: value.name,
-          type: value.type === 'workflow' ? 'workflow' : 'simple',
+          type: 'simple',
           nodes: Array.isArray(value.nodes) ? value.nodes.map(node => ({
             id: String(node.id),
             text: String(node.text || 'New item'),
@@ -6476,7 +6426,7 @@
           title.textContent = diagram.name;
           const meta = document.createElement('div');
           meta.className = 'diagram-card-meta';
-          meta.textContent = `${diagram.type === 'workflow' ? 'Workflow Diagram' : 'Simple Diagram'} · ${diagram.nodes.length} items · ${new Date(diagram.updatedAt).toLocaleDateString('en-GB')}`;
+          meta.textContent = `Simple Diagram · ${diagram.nodes.length} items · ${new Date(diagram.updatedAt).toLocaleDateString('en-GB')}`;
           const actions = document.createElement('div');
           actions.className = 'diagram-card-actions';
           const open = document.createElement('button');
@@ -6511,20 +6461,12 @@
         const diagram = {
           id: id(),
           name,
-          type: chosenType,
-          nodes: chosenType === 'workflow' ? [
-            { id: id(), text: 'New step', comment: '', shape: 'process', color: '#c4b5fd', x: 80, y: 300 },
-            { id: id(), text: 'Next step', comment: '', shape: 'process', color: '#c4b5fd', x: 340, y: 300 }
-          ] : [],
+          type: 'simple',
+          nodes: [],
           edges: [],
           createdAt: now,
           updatedAt: now
         };
-        if (diagram.nodes.length) {
-          diagram.edges = diagram.nodes.slice(0, -1).map((node, index) => ({
-            id: id(), from: node.id, to: diagram.nodes[index + 1].id, label: ''
-          }));
-        }
         diagrams.push(diagram);
         persist();
         createDialog.close();
@@ -6890,18 +6832,12 @@
       }
 
       document.getElementById('diagram-create').addEventListener('click', () => {
-        chosenType = 'simple';
-        document.querySelectorAll('[data-diagram-type]').forEach(button => button.classList.toggle('selected', button.dataset.diagramType === chosenType));
         createName.value = '';
         createDialog.showModal();
         createName.focus();
       });
       document.getElementById('diagram-create-cancel').addEventListener('click', () => createDialog.close());
       document.getElementById('diagram-create-form').addEventListener('submit', createDiagram);
-      document.querySelectorAll('[data-diagram-type]').forEach(button => button.addEventListener('click', () => {
-        chosenType = button.dataset.diagramType;
-        document.querySelectorAll('[data-diagram-type]').forEach(option => option.classList.toggle('selected', option === button));
-      }));
       document.getElementById('diagram-back').addEventListener('click', showHome);
       document.getElementById('diagram-export').addEventListener('click', exportDiagram);
       document.querySelectorAll('[data-add-shape]').forEach(button => button.addEventListener('click', () => addNode(button.dataset.addShape)));

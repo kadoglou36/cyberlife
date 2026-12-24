@@ -6,7 +6,15 @@
   "start_url": "/cyberlife/",
   "scope": "/cyberlife/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "background_color": "#f3f4f6",
   "theme_color": "#2563eb",
   "lang": "en",

@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="CyberLife AI Suite 3 - Advanced AI management system for crew, passengers and operations" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -4857,10 +4857,10 @@
   <div class="pwa-install-modal" id="pwa-install-modal">
     <div class="pwa-install-card" role="dialog" aria-modal="true" aria-labelledby="pwa-install-title">
       <h3 id="pwa-install-title">Install CyberLife</h3>
-      <p id="pwa-install-message">Open the browser menu and choose the install option.</p>
-      <ol>
+      <p id="pwa-install-message">Install CyberLife from your browser menu.</p>
+      <ol id="pwa-install-steps">
         <li>Open the page from <strong>https://kadoglou36.github.io/cyberlife/</strong></li>
-        <li>Open Brave/Chrome menu <strong>⋮</strong></li>
+        <li>Open the browser menu <strong>⋮</strong></li>
         <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
       </ol>
       <button type="button" class="cal-btn cal-btn--blue" id="pwa-install-close">OK</button>
@@ -4876,9 +4876,38 @@
       const installButton = document.getElementById('install-app-btn');
       const installModal = document.getElementById('pwa-install-modal');
       const installClose = document.getElementById('pwa-install-close');
+      const installMessage = document.getElementById('pwa-install-message');
+      const installSteps = document.getElementById('pwa-install-steps');
       let deferredPrompt = null;
 
-      if (window.isSecureContext && ['https:', 'http:'].includes(location.protocol)) {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || window.matchMedia('(display-mode: window-controls-overlay)').matches
+        || window.navigator.standalone === true;
+      const isSamsungInternet = /SamsungBrowser/i.test(navigator.userAgent);
+      const isFirefox = /Firefox|FxiOS/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      function showInstallInstructions() {
+        if (isStandalone) {
+          installMessage.textContent = 'CyberLife is already installed on this device.';
+          installSteps.innerHTML = '<li>Open the CyberLife icon from your Apps screen or Home screen.</li>';
+        } else if (isIOS) {
+          installMessage.textContent = 'Install CyberLife using Safari.';
+          installSteps.innerHTML = '<li>Open CyberLife in Safari.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li>';
+        } else if (isSamsungInternet) {
+          installMessage.textContent = 'Samsung Internet uses the Add page to menu for installation.';
+          installSteps.innerHTML = '<li>Open the Samsung Internet menu <strong>≡</strong>.</li><li>Select <strong>Add page to</strong>.</li><li>Choose <strong>Apps screen</strong> first, or <strong>Home screen</strong>.</li><li>If available, select <strong>Install as web app</strong>.</li>';
+        } else if (isFirefox) {
+          installMessage.textContent = 'This browser may only create a Home screen shortcut.';
+          installSteps.innerHTML = '<li>Open the Firefox menu <strong>⋮</strong>.</li><li>Select <strong>Add to Home screen</strong>.</li><li>For full app mode, open the site in Chrome and choose <strong>Install app</strong>.</li>';
+        } else {
+          installMessage.textContent = 'Install CyberLife from the browser menu.';
+          installSteps.innerHTML = '<li>Open the browser menu <strong>⋮</strong>.</li><li>Choose <strong>Install app</strong> or <strong>Install CyberLife</strong>.</li><li>If Chrome only shows a shortcut, use <strong>Add to Home screen</strong>.</li><li>Allow the install request, then open CyberLife from the Apps screen.</li>';
+        }
+        installModal?.classList.add('show');
+      }
+
+      if (window.isSecureContext && ['https:', 'http:'].includes(location.protocol) && !isStandalone) {
         installButton?.classList.add('pwa-visible');
       }
 
@@ -4890,7 +4919,7 @@
 
       installButton?.addEventListener('click', async () => {
         if (!deferredPrompt) {
-          installModal?.classList.add('show');
+          showInstallInstructions();
           return;
         }
         installButton.disabled = true;

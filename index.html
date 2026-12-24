@@ -838,7 +838,7 @@
 
     .xmas-mission-path {
       position: relative;
-      height: 150px;
+      height: 176px;
       margin: 1.1rem 0 0;
       overflow-x: auto;
       overflow-y: hidden
@@ -847,7 +847,7 @@
     .xmas-mission-path-inner {
       position: relative;
       min-width: 1160px;
-      height: 150px
+      height: 176px
     }
 
     .xmas-mission-path-line {
@@ -906,7 +906,7 @@
       position: absolute;
       top: 26px;
       left: 50%;
-      width: 100px;
+      width: 112px;
       color: #475569;
       font-size: .68rem;
       line-height: 1.15;
@@ -916,7 +916,15 @@
     }
 
     .xmas-mission-waypoint:nth-child(even) span {
-      top: -42px
+      top: -58px
+    }
+
+    .xmas-waypoint-time {
+      display: block;
+      margin-top: 2px;
+      color: #64748b;
+      font-size: .6rem;
+      line-height: 1.12
     }
 
     .xmas-mission-plane {
@@ -6752,7 +6760,11 @@
           const legEnd = asMillis(item.endUtc);
           const stateClass = timestamp >= legEnd ? ' complete' : timestamp >= legStart ? ' active' : '';
           const country = item.countries[0].replace(/\s*->.*$/, '');
-          return `<span class="xmas-mission-waypoint${stateClass}" style="left:${position}%" title="${escapeHtml(item.countries.join(', '))}"><span>${escapeHtml(country)}</span></span>`;
+          const utcArrival = new Date(item.startUtc).toISOString().slice(11, 16);
+          const utcDeparture = new Date(item.endUtc).toISOString().slice(11, 16);
+          const eetArrival = formatEet(item.startUtc).slice(-11).replace(' EET', '').slice(-5);
+          const eetDeparture = formatEet(item.endUtc).slice(-11).replace(' EET', '').slice(-5);
+          return `<span class="xmas-mission-waypoint${stateClass}" style="left:${position}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong>${escapeHtml(country)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
         }).join('');
 
         trackContent.innerHTML = `

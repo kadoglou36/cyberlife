@@ -747,6 +747,263 @@
       padding: 1.5rem
     }
 
+    .xmas-mission-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+      padding: 1rem 1.25rem 0
+    }
+
+    .xmas-mission-toolbar label {
+      font-weight: 700;
+      color: #374151
+    }
+
+    .xmas-mission-selector {
+      min-width: 250px;
+      padding: .5rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font: inherit
+    }
+
+    .xmas-track-content,
+    .xmas-planning-content {
+      padding: 1.25rem
+    }
+
+    .xmas-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .45rem
+    }
+
+    .xmas-overview-card,
+    .xmas-time-preview {
+      padding: .65rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff
+    }
+
+    .xmas-overview-card span {
+      display: block;
+      margin-bottom: .18rem;
+      color: var(--muted);
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    .xmas-overview-card strong {
+      display: block;
+      font-size: .86rem;
+      line-height: 1.25
+    }
+
+    .xmas-overview-card small {
+      display: block;
+      margin-top: .15rem;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.2
+    }
+
+    .xmas-time-preview {
+      margin-top: .9rem
+    }
+
+    .xmas-time-preview input[type="range"] {
+      width: 100%;
+      margin-top: .65rem;
+      cursor: ew-resize;
+      touch-action: none
+    }
+
+    .xmas-progress {
+      height: 12px;
+      margin-top: .75rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e5e7eb
+    }
+
+    .xmas-progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2563eb, #22c55e)
+    }
+
+    .xmas-mission-path {
+      position: relative;
+      height: 150px;
+      margin: 1.1rem 0 0;
+      overflow-x: auto;
+      overflow-y: hidden
+    }
+
+    .xmas-mission-path-inner {
+      position: relative;
+      min-width: 1160px;
+      height: 150px
+    }
+
+    .xmas-mission-path-line {
+      position: absolute;
+      top: 49px;
+      right: 32px;
+      left: 32px;
+      height: 4px;
+      border-radius: 999px;
+      background: #94a3b8
+    }
+
+    .xmas-mission-path-completed {
+      width: var(--mission-progress);
+      height: 100%;
+      border-radius: inherit;
+      background: #2563eb
+    }
+
+    .xmas-mission-path-remaining {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: var(--mission-progress);
+      border-top: 4px dashed #94a3b8;
+      animation: flight-path-forward 4s linear infinite
+    }
+
+    .xmas-mission-waypoint {
+      position: absolute;
+      top: 42px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: #94a3b8;
+      box-shadow: 0 0 0 2px #94a3b8;
+      transform: translateX(-50%)
+    }
+
+    .xmas-mission-waypoint.complete {
+      background: #2563eb;
+      box-shadow: 0 0 0 2px #2563eb
+    }
+
+    .xmas-mission-waypoint.active {
+      width: 24px;
+      height: 24px;
+      top: 39px;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, .25)
+    }
+
+    .xmas-mission-waypoint span {
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      width: 100px;
+      color: #475569;
+      font-size: .68rem;
+      line-height: 1.15;
+      text-align: center;
+      overflow-wrap: anywhere;
+      transform: translateX(-50%)
+    }
+
+    .xmas-mission-waypoint:nth-child(even) span {
+      top: -42px
+    }
+
+    .xmas-mission-plane {
+      position: absolute;
+      z-index: 2;
+      top: 30px;
+      left: var(--mission-progress);
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: #2563eb;
+      box-shadow: 0 0 0 2px #2563eb, 0 5px 12px rgba(37, 99, 235, .25);
+      color: #fff;
+      transform: translateX(-50%)
+    }
+
+    .xmas-planning-table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px
+    }
+
+    .xmas-planning-table {
+      width: 100%;
+      min-width: 1250px;
+      border-collapse: collapse
+    }
+
+    .xmas-planning-table th,
+    .xmas-planning-table td {
+      padding: .65rem .75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top
+    }
+
+    .xmas-planning-table th {
+      background: #f8fafc;
+      color: #374151;
+      font-size: .78rem
+    }
+
+    .xmas-planning-table tr[data-status="active"] {
+      background: #eff6ff
+    }
+
+    .xmas-planning-table tr[data-status="completed"] {
+      color: #64748b;
+      background: #f8fafc
+    }
+
+    .xmas-status-pill {
+      display: inline-flex;
+      padding: .18rem .5rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .xmas-status-pill.active {
+      background: #dcfce7;
+      color: #166534
+    }
+
+    .xmas-status-pill.upcoming {
+      background: #dbeafe;
+      color: #1d4ed8
+    }
+
+    @media (max-width: 900px) {
+      .xmas-overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width: 560px) {
+      .xmas-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
     .flight-path-card {
       padding: 1.4rem;
       border: 1px solid var(--border);
@@ -2845,6 +3102,19 @@
               </button>
             </div>
           </section>
+          <section class="home-shortcut-group" aria-labelledby="home-group-xmas-starship">
+            <h3 id="home-group-xmas-starship">XMAS</h3>
+            <div class="home-shortcut-grid">
+              <button class="home-shortcut" type="button" id="menu-xmas-flight-path">
+                <span class="home-shortcut-icon" aria-hidden="true">➤</span>
+                <span class="home-shortcut-copy">Atlas S1 Track</span>
+              </button>
+              <button class="home-shortcut" type="button" id="menu-xmas-flight-plans">
+                <span class="home-shortcut-icon" aria-hidden="true">📋</span>
+                <span class="home-shortcut-copy">Flight Planning</span>
+              </button>
+            </div>
+          </section>
         </nav>
       </div>
     </section>
@@ -2881,6 +3151,39 @@
           <button class="cal-btn" type="button" id="flight-path-plans">View Flight Plans</button>
         </div>
         <div class="flight-path-content" id="flight-path-content"></div>
+      </div>
+    </section>
+
+    <section id="view-xmas-flight-plans" class="view" hidden>
+      <div class="calendar">
+        <div class="flight-plans-toolbar">
+          <h2>🎄 Flight Planning</h2>
+        </div>
+        <div class="xmas-mission-toolbar">
+          <label for="xmas-planning-mission">Mission</label>
+          <select class="xmas-mission-selector" id="xmas-planning-mission">
+            <option value="SANTA1">Christmas (SANTA1)</option>
+            <option value="VASILIS1">New Year (VASILIS1)</option>
+          </select>
+        </div>
+        <div class="xmas-planning-content" id="xmas-planning-content"></div>
+      </div>
+    </section>
+
+    <section id="view-xmas-flight-path" class="view" hidden>
+      <div class="calendar">
+        <div class="flight-plans-toolbar">
+          <h2>🎄 Atlas S1 Track</h2>
+          <button class="cal-btn" type="button" id="xmas-flight-path-plans">Flight Planning</button>
+        </div>
+        <div class="xmas-mission-toolbar">
+          <label for="xmas-track-mission">Mission</label>
+          <select class="xmas-mission-selector" id="xmas-track-mission">
+            <option value="SANTA1">Christmas (SANTA1)</option>
+            <option value="VASILIS1">New Year (VASILIS1)</option>
+          </select>
+        </div>
+        <div class="xmas-track-content" id="xmas-track-content"></div>
       </div>
     </section>
 
@@ -5133,6 +5436,8 @@
 
         // ✈️ Flight Plans
         flightPlans: [],
+        xmasFlightPlans: [],
+        xmasMissions: [],
 
         // 🧠 Intelligence
         intelligence: [],
@@ -5280,6 +5585,9 @@
             if (value.workCalendar) window.CyberLifeData.workCalendar = value.workCalendar;
             if (Array.isArray(value.population)) window.CyberLifeData.population = value.population;
             if (Array.isArray(value.flightPlans)) window.CyberLifeData.flightPlans = value.flightPlans;
+            if (Array.isArray(value.xmasFlightPlans)) window.CyberLifeData.xmasFlightPlans = value.xmasFlightPlans;
+            if (Array.isArray(value.xmasMissions)) window.CyberLifeData.xmasMissions = value.xmasMissions;
+            window.xmasMissionView?.syncFromData();
             if (Array.isArray(value.intelligence)) window.CyberLifeData.intelligence = value.intelligence;
             if (Array.isArray(value.fraggileTransport)) window.CyberLifeData.fraggileTransport = value.fraggileTransport;
             if (value.serversCenter) window.CyberLifeData.serversCenter = value.serversCenter;
@@ -6000,20 +6308,23 @@
     (function () {
       const modal = document.getElementById('flight-modal');
       const form = document.getElementById('flight-form');
-      const addButton = document.getElementById('flight-add');
       const closeButton = document.getElementById('flight-close');
       const cancelButton = document.getElementById('flight-cancel');
       const startDateInput = document.getElementById('flight-start-date');
       const endDateInput = document.getElementById('flight-end-date');
-      const activeContainer = document.getElementById('flight-active');
-      const upcomingContainer = document.getElementById('flight-upcoming');
-      const previousContainer = document.getElementById('flight-previous');
       let editingId = null;
+      let activeConfig = null;
 
-      function getFlights() {
-        const flights = window.CyberLifeData?.flightPlans;
-        return Array.isArray(flights) ? flights : [];
-      }
+      const configs = [
+        {
+          key: 'flightPlans',
+          addButton: document.getElementById('flight-add'),
+          activeContainer: document.getElementById('flight-active'),
+          upcomingContainer: document.getElementById('flight-upcoming'),
+          previousContainer: document.getElementById('flight-previous'),
+          pathView: () => window.flightPathView
+        }
+      ];
 
       function dateValue(value) {
         const parts = String(value || '').split('-').map(Number);
@@ -6028,7 +6339,12 @@
           : new Date(timestamp).toLocaleDateString('en-GB');
       }
 
-      function flightMarkup(flight, includeActions = true) {
+      function getFlights(config = activeConfig) {
+        const flights = config ? window.CyberLifeData?.[config.key] : [];
+        return Array.isArray(flights) ? flights : [];
+      }
+
+      function flightMarkup(config, flight, includeActions = true) {
         const reference = flight.reference
           ? `<span>Flight ID: ${escapeHtml(flight.reference)}</span>`
           : '';
@@ -6059,22 +6375,22 @@
         `;
       }
 
-      function bindCardActions(container) {
+      function bindCardActions(config, container) {
         container.querySelectorAll('.flight-edit').forEach(button => {
           button.addEventListener('click', () => {
-            const flight = getFlights().find(item => String(item.id) === button.dataset.flightId);
-            if (flight) openModal(flight);
+            const flight = getFlights(config).find(item => String(item.id) === button.dataset.flightId);
+            if (flight) openModal(config, flight);
           });
         });
         container.querySelectorAll('.flight-delete').forEach(button => {
-          button.addEventListener('click', () => deleteFlight(button.dataset.flightId));
+          button.addEventListener('click', () => deleteFlight(config, button.dataset.flightId));
         });
       }
 
-      function render() {
+      function renderConfig(config) {
         const today = new Date();
         const todayValue = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-        const flights = getFlights()
+        const flights = getFlights(config)
           .filter(flight => dateValue(flight.startDate) !== null && dateValue(flight.endDate) !== null)
           .sort((a, b) => dateValue(a.startDate) - dateValue(b.startDate));
         const available = flights.filter(flight => dateValue(flight.endDate) >= todayValue);
@@ -6084,20 +6400,26 @@
           .filter(flight => dateValue(flight.endDate) < todayValue)
           .sort((a, b) => dateValue(b.endDate) - dateValue(a.endDate));
 
-        activeContainer.innerHTML = active
-          ? flightMarkup(active)
+        config.activeContainer.innerHTML = active
+          ? flightMarkup(config, active)
           : '<p class="flight-empty">No active flight.</p>';
-        upcomingContainer.innerHTML = upcoming.length
-          ? upcoming.map(flight => flightMarkup(flight)).join('')
+        config.upcomingContainer.innerHTML = upcoming.length
+          ? upcoming.map(flight => flightMarkup(config, flight)).join('')
           : '<p class="flight-empty">No upcoming flights.</p>';
-        previousContainer.innerHTML = previous.length
-          ? previous.map(flight => flightMarkup(flight)).join('')
+        config.previousContainer.innerHTML = previous.length
+          ? previous.map(flight => flightMarkup(config, flight)).join('')
           : '<p class="flight-empty">No previous flights.</p>';
 
-        [activeContainer, upcomingContainer, previousContainer].forEach(bindCardActions);
+        [config.activeContainer, config.upcomingContainer, config.previousContainer]
+          .forEach(container => bindCardActions(config, container));
       }
 
-      function openModal(flight = null) {
+      function render() {
+        configs.forEach(renderConfig);
+      }
+
+      function openModal(config, flight = null) {
+        activeConfig = config;
         editingId = flight?.id || null;
         form.reset();
         document.getElementById('flight-modal-title').textContent = flight ? 'Edit Flight' : 'Add Flight';
@@ -6120,19 +6442,21 @@
       }
 
       function saveFlights(flights) {
-        window.CyberLifeData.flightPlans = flights;
+        if (!activeConfig) return;
+        window.CyberLifeData[activeConfig.key] = flights;
         window.cyberLifeAutoSave?.scheduleAutoSave();
-        render();
-        window.flightPathView?.render();
+        renderConfig(activeConfig);
+        activeConfig.pathView()?.render();
       }
 
-      function deleteFlight(id) {
-        const flight = getFlights().find(item => String(item.id) === String(id));
+      function deleteFlight(config, id) {
+        activeConfig = config;
+        const flight = getFlights(config).find(item => String(item.id) === String(id));
         if (!flight || !confirm(`Delete flight ${flight.departure} → ${flight.destination}?`)) return;
-        saveFlights(getFlights().filter(item => String(item.id) !== String(id)));
+        saveFlights(getFlights(config).filter(item => String(item.id) !== String(id)));
       }
 
-      addButton?.addEventListener('click', () => openModal());
+      configs.forEach(config => config.addButton?.addEventListener('click', () => openModal(config)));
       document.getElementById('flight-reference')?.addEventListener('input', event => {
         event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
       });
@@ -6184,13 +6508,13 @@
         if (event.key === 'Escape' && modal?.classList.contains('show')) closeModal();
       });
 
-      window.flightPlansView = { render };
+      window.flightPlansView = { render: () => renderConfig(configs[0]) };
       render();
     })();
 
     // Flight Path
-    (function () {
-      const container = document.getElementById('flight-path-content');
+    function createFlightPathView(container, dataKey) {
+      if (!container) return { render() {} };
 
       function dateValue(value) {
         const parts = String(value || '').split('-').map(Number);
@@ -6206,8 +6530,8 @@
       function render() {
         const now = new Date();
         const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-        const flights = Array.isArray(window.CyberLifeData?.flightPlans)
-          ? window.CyberLifeData.flightPlans
+        const flights = Array.isArray(window.CyberLifeData?.[dataKey])
+          ? window.CyberLifeData[dataKey]
           : [];
         const activeFlights = flights
           .filter(flight => dateValue(flight.startDate) !== null && dateValue(flight.endDate) !== null)
@@ -6257,8 +6581,315 @@
         }).join('');
       }
 
-      window.flightPathView = { render };
+      const view = { render };
       render();
+      return view;
+    }
+    window.flightPathView = createFlightPathView(document.getElementById('flight-path-content'), 'flightPlans');
+
+    // XMAS mission tracking and planning
+    (() => {
+      const trackContent = document.getElementById('xmas-track-content');
+      const planningContent = document.getElementById('xmas-planning-content');
+      const trackSelector = document.getElementById('xmas-track-mission');
+      const planningSelector = document.getElementById('xmas-planning-mission');
+      if (!trackContent || !planningContent || !trackSelector || !planningSelector) return;
+
+      const defaults = [
+        {
+          id: 'SANTA1',
+          name: 'Christmas Run - SANTA1',
+          mode: 'Stealth overflight',
+          origin: 'North Pole / Arctic Sector',
+          destination: 'Arctic Sector / RTB',
+          startUtc: '2026-12-24T10:00:00Z',
+          endUtc: '2026-12-25T11:00:00Z',
+          legs: [
+            ['2026-12-24T10:00:00Z', '2026-12-24T11:00:00Z', 'UTC+14', 'Kiribati (Line Islands)', 'Kiribati Line Islands corridor', 'High-altitude stealth entry, first midnight drop'],
+            ['2026-12-24T11:00:00Z', '2026-12-24T13:00:00Z', 'UTC+13', 'New Zealand, Samoa, Tonga', 'Pacific sweep', 'Simultaneous elf rope-drops'],
+            ['2026-12-24T13:00:00Z', '2026-12-24T15:00:00Z', 'UTC+11', 'Eastern Australia', 'Sydney & Melbourne', 'Coastal corridor over Sydney and Melbourne'],
+            ['2026-12-24T15:00:00Z', '2026-12-24T16:00:00Z', 'UTC+9', 'Japan, South Korea', 'Tokyo, Seoul urban grids', 'Urban grid rope extraction, zero radar signature'],
+            ['2026-12-24T16:00:00Z', '2026-12-24T18:30:00Z', 'UTC+8', 'China, Singapore, Philippines, Western Australia', 'Megacity multi-wave corridor', 'Heavy multi-wave deployment'],
+            ['2026-12-24T18:30:00Z', '2026-12-24T20:00:00Z', 'UTC+5:30', 'India, Sri Lanka', 'South Asia corridor', 'Half-hour offset corridor, rapid rooftop drops'],
+            ['2026-12-24T20:00:00Z', '2026-12-24T21:00:00Z', 'UTC+4', 'UAE, Oman, Georgia', 'Gulf and Caucasus corridor', 'Desert thermal masking, silent descent'],
+            ['2026-12-24T21:00:00Z', '2026-12-24T22:00:00Z', 'UTC+3', 'Russia, Turkey, Saudi Arabia', 'Northern and Eurasian transit', 'Northern and Eurasian transit'],
+            ['2026-12-24T22:00:00Z', '2026-12-24T23:00:00Z', 'UTC+2', 'Greece, Cyprus, Egypt, Finland, Romania, Bulgaria', 'Karystos and mainland Greece', 'Direct overflight across Karystos and mainland Greece'],
+            ['2026-12-24T23:00:00Z', '2026-12-25T00:00:00Z', 'UTC+1', 'Germany, Italy, France, Spain, Netherlands, Poland', 'Central Europe corridor', 'Synchronized Central European rope-drop wave'],
+            ['2026-12-25T00:00:00Z', '2026-12-25T03:00:00Z', 'UTC+0', 'United Kingdom, Ireland, Portugal, Iceland', 'Atlantic edge', 'Cloud-cover stealth overflight to Atlantic edge'],
+            ['2026-12-25T03:00:00Z', '2026-12-25T05:00:00Z', 'UTC-3', 'Brazil, Argentina, Uruguay', 'South American night corridor', 'South American night corridor'],
+            ['2026-12-25T05:00:00Z', '2026-12-25T08:00:00Z', 'UTC-5', 'Eastern US, Canada, Colombia', 'Eastern metro and suburban corridor', 'High-speed suburban and metro rope sweeps'],
+            ['2026-12-25T08:00:00Z', '2026-12-25T10:00:00Z', 'UTC-8', 'Western US, Western Canada', 'Pacific coast', 'Pacific coast stealth run'],
+            ['2026-12-25T10:00:00Z', '2026-12-25T11:00:00Z', 'UTC-10', 'Hawaii -> RTB Arctic Sector', 'Hawaii to Arctic RTB', 'Final drop and cloaked return to base']
+          ]
+        },
+        {
+          id: 'VASILIS1',
+          name: 'New Year Run - VASILIS1',
+          mode: 'Stealth overflight',
+          origin: 'Eastern Mediterranean / Anatolia',
+          destination: 'RTB Base',
+          startUtc: '2026-12-31T10:00:00Z',
+          endUtc: '2027-01-01T11:00:00Z',
+          legs: [
+            ['2026-12-31T10:00:00Z', '2026-12-31T11:00:00Z', 'UTC+14', 'Kiribati', 'Kiribati corridor', 'First 2027 stealth entry'],
+            ['2026-12-31T11:00:00Z', '2026-12-31T13:00:00Z', 'UTC+13', 'New Zealand', 'New Zealand corridor', 'Above fireworks ceiling, rapid rope drops'],
+            ['2026-12-31T13:00:00Z', '2026-12-31T15:00:00Z', 'UTC+11', 'Australia', 'Diaspora hubs', 'High-altitude pass over diaspora hubs'],
+            ['2026-12-31T15:00:00Z', '2026-12-31T16:00:00Z', 'UTC+9', 'Japan, South Korea', 'Tokyo and Seoul corridor', 'Night-vision extraction and gift delivery'],
+            ['2026-12-31T16:00:00Z', '2026-12-31T18:30:00Z', 'UTC+8', 'China, Singapore', 'East Asia corridor', 'Smoke-screened overflight, zero landing'],
+            ['2026-12-31T18:30:00Z', '2026-12-31T20:00:00Z', 'UTC+5:30', 'India', 'India corridor', 'Half-hour slot, simultaneous house drops'],
+            ['2026-12-31T20:00:00Z', '2026-12-31T21:00:00Z', 'UTC+4', 'UAE (Dubai)', 'Dubai airspace', 'Above pyrotechnic plume, cloaked transit'],
+            ['2026-12-31T21:00:00Z', '2026-12-31T22:00:00Z', 'UTC+3', 'Turkey, Russia', 'Cross-border corridor', 'Cross-border stealth sweep'],
+            ['2026-12-31T22:00:00Z', '2026-12-31T23:00:00Z', 'UTC+2', 'Cyprus, Greece', 'Karystos and Greece', 'Low-cloak pass over Karystos and Greece, Vasilopita drop'],
+            ['2026-12-31T23:00:00Z', '2027-01-01T00:00:00Z', 'UTC+1', 'Germany, Italy, France, Spain', 'Central Europe corridor', 'European overflight wave'],
+            ['2027-01-01T00:00:00Z', '2027-01-01T03:00:00Z', 'UTC+0', 'United Kingdom, Ireland, Portugal', 'Atlantic stealth corridor', 'Atlantic stealth corridor'],
+            ['2027-01-01T03:00:00Z', '2027-01-01T05:00:00Z', 'UTC-3', 'Brazil, Argentina', 'Southern hemisphere corridor', 'Southern hemisphere rope drops'],
+            ['2027-01-01T05:00:00Z', '2027-01-01T08:00:00Z', 'UTC-5', 'Eastern US, Canada', 'East Coast corridor', 'East Coast overflight, zero ground contact'],
+            ['2027-01-01T08:00:00Z', '2027-01-01T10:00:00Z', 'UTC-8', 'Western US, Western Canada', 'West Coast corridor', 'West Coast stealth sweep'],
+            ['2027-01-01T10:00:00Z', '2027-01-01T11:00:00Z', 'UTC-10', 'Hawaii -> RTB Base', 'Hawaii to RTB Base', 'Final drops and cloaked return']
+          ]
+        }
+      ].map(normalizeMission);
+
+      function normalizeMission(mission) {
+        return {
+          id: mission.id,
+          name: mission.name,
+          mode: mission.mode,
+          origin: mission.origin,
+          destination: mission.destination,
+          startUtc: mission.startUtc,
+          endUtc: mission.endUtc,
+          legs: mission.legs.map((leg, index) => ({
+            id: `${mission.id}-LEG-${String(index + 1).padStart(2, '0')}`,
+            startUtc: leg[0],
+            endUtc: leg[1],
+            tz: leg[2],
+            countries: leg[3].split(', '),
+            airportsFixes: leg[4],
+            notes: leg[5]
+          }))
+        };
+      }
+
+      let missions = structuredClone(defaults);
+      let selectedMissionId = 'SANTA1';
+      let previewTime = null;
+
+      function selectedMission() {
+        return missions.find(mission => mission.id === selectedMissionId) || missions[0];
+      }
+
+      function asMillis(value) {
+        return new Date(value).getTime();
+      }
+
+      function durationText(startUtc, endUtc) {
+        const minutes = Math.max(0, Math.round((asMillis(endUtc) - asMillis(startUtc)) / 60000));
+        const hours = Math.floor(minutes / 60);
+        const remainder = minutes % 60;
+        return `${hours ? `${hours}h ` : ''}${String(remainder).padStart(2, '0')}m`.trim();
+      }
+
+      function formatUtc(value) {
+        return new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'UTC',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(new Date(value)) + ' UTC';
+      }
+
+      function formatEet(value) {
+        const date = new Date(asMillis(value) + 2 * 60 * 60 * 1000);
+        return date.toISOString().slice(0, 16).replace('T', ' ') + ' EET';
+      }
+
+      function countdownText(target, now) {
+        let seconds = Math.max(0, Math.floor((target - now) / 1000));
+        const days = Math.floor(seconds / 86400);
+        seconds %= 86400;
+        const hours = Math.floor(seconds / 3600);
+        seconds %= 3600;
+        const minutes = Math.floor(seconds / 60);
+        return `${days ? `${days}d ` : ''}${hours}h ${minutes}m`;
+      }
+
+      function activeLeg(mission, timestamp) {
+        return mission.legs.find(leg => timestamp >= asMillis(leg.startUtc) && timestamp < asMillis(leg.endUtc)) || null;
+      }
+
+      function renderTrack() {
+        const mission = selectedMission();
+        if (!mission) return;
+        const start = asMillis(mission.startUtc);
+        const end = asMillis(mission.endUtc);
+        const timestamp = previewTime ?? Date.now();
+        const leg = activeLeg(mission, timestamp);
+        const nextLeg = mission.legs.find(item => asMillis(item.startUtc) > timestamp) || null;
+        const percentage = Math.round(Math.min(1, Math.max(0, (timestamp - start) / (end - start))) * 100);
+        const status = timestamp < start
+          ? 'ON GROUND / PREPARING'
+          : timestamp >= end
+            ? 'MISSION COMPLETED'
+            : 'ACTIVE / LIVE';
+        const statusDetails = timestamp < start
+          ? `Departure in ${countdownText(start, timestamp)}`
+          : timestamp >= end
+            ? 'Atlas-S1 is at RTB base.'
+            : `${durationText(new Date(timestamp).toISOString(), mission.endUtc)} remaining`;
+        const currentLocation = leg?.countries.join(', ') || (timestamp < start ? mission.origin : mission.destination);
+        const timezone = leg?.tz || (timestamp < start ? 'UTC+0 / base' : 'RTB timezone');
+        const notes = leg?.notes || (timestamp < start ? 'Reposition and pre-flight preparation.' : 'Mission closed; post-flight checks.');
+        const next = nextLeg
+          ? `${nextLeg.countries.join(', ')} — ${formatUtc(nextLeg.startUtc)}`
+          : timestamp >= end ? 'No further waypoints.' : 'Return to base.';
+        const pathWaypoints = mission.legs.map((item, index) => {
+          const position = 2.5 + (index / (mission.legs.length - 1)) * 95;
+          const legStart = asMillis(item.startUtc);
+          const legEnd = asMillis(item.endUtc);
+          const stateClass = timestamp >= legEnd ? ' complete' : timestamp >= legStart ? ' active' : '';
+          const country = item.countries[0].replace(/\s*->.*$/, '');
+          return `<span class="xmas-mission-waypoint${stateClass}" style="left:${position}%" title="${escapeHtml(item.countries.join(', '))}"><span>${escapeHtml(country)}</span></span>`;
+        }).join('');
+
+        trackContent.innerHTML = `
+          <div class="flight-path-card">
+            <div class="flight-path-heading">
+              <h3>${escapeHtml(mission.name)}</h3>
+              <span class="status-pill ${timestamp < start || timestamp >= end ? '' : 'blue'}">${status}</span>
+            </div>
+            <div class="flight-path-status">${escapeHtml(statusDetails)} · ${previewTime === null ? 'Live system time' : 'Preview mode'}</div>
+            <div class="xmas-mission-path" aria-label="Mission route progress">
+              <div class="xmas-mission-path-inner" style="--mission-progress:${percentage}%">
+                <div class="xmas-mission-path-line">
+                  <div class="xmas-mission-path-completed"></div>
+                  <div class="xmas-mission-path-remaining"></div>
+                </div>
+                ${pathWaypoints}
+                <span class="xmas-mission-plane" aria-label="${percentage}% completed">✈</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:.1rem;font-size:.82rem;color:var(--muted)">
+              <span>${escapeHtml(mission.origin)}</span>
+              <strong>${percentage}% complete</strong>
+              <span>${escapeHtml(mission.destination)}</span>
+            </div>
+          </div>
+          <div class="xmas-overview-grid" style="margin-top:.9rem">
+            <div class="xmas-overview-card"><span>Origin / Departure Base</span><strong>${escapeHtml(mission.origin)}</strong></div>
+            <div class="xmas-overview-card"><span>Final Destination / RTB</span><strong>${escapeHtml(mission.destination)}</strong></div>
+            <div class="xmas-overview-card"><span>Current Location</span><strong>${escapeHtml(currentLocation)}</strong><small>${escapeHtml(leg?.airportsFixes || mission.mode)}</small></div>
+            <div class="xmas-overview-card"><span>Timezone Offset</span><strong>${escapeHtml(timezone)}</strong></div>
+            <div class="xmas-overview-card"><span>Flight Notes</span><strong>${escapeHtml(notes)}</strong></div>
+            <div class="xmas-overview-card"><span>Next Waypoint</span><strong>${escapeHtml(next)}</strong></div>
+          </div>
+          <div class="xmas-time-preview">
+            <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap">
+              <strong>Time Travel / Preview (EET / UTC+2)</strong>
+              <button class="cal-btn cal-btn--blue" type="button" id="xmas-live-time">Return to Live</button>
+            </div>
+            <input id="xmas-preview-slider" type="range" min="${start}" max="${end}" step="60000" value="${Math.min(end, Math.max(start, timestamp))}" aria-label="Mission preview time">
+            <div id="xmas-preview-label" style="margin-top:.5rem;color:#475569">${escapeHtml(formatUtc(new Date(timestamp).toISOString()))} · ${escapeHtml(formatEet(new Date(timestamp).toISOString()))}</div>
+          </div>`;
+
+        document.getElementById('xmas-preview-slider').addEventListener('input', event => {
+          previewTime = Number(event.target.value);
+          const missionStart = asMillis(mission.startUtc);
+          const missionEnd = asMillis(mission.endUtc);
+          const progress = Math.round(Math.min(1, Math.max(0, (previewTime - missionStart) / (missionEnd - missionStart))) * 100);
+          const inner = trackContent.querySelector('.xmas-mission-path-inner');
+          const plane = trackContent.querySelector('.xmas-mission-plane');
+          inner.style.setProperty('--mission-progress', `${progress}%`);
+          plane.setAttribute('aria-label', `${progress}% completed`);
+          document.getElementById('xmas-preview-label').textContent = `${formatUtc(new Date(previewTime).toISOString())} · ${formatEet(new Date(previewTime).toISOString())}`;
+          trackContent.querySelector('.xmas-overview-grid').previousElementSibling.querySelector('.flight-path-status').textContent = 'Preview mode';
+        });
+        document.getElementById('xmas-preview-slider').addEventListener('change', () => {
+          renderTrack();
+        });
+        document.getElementById('xmas-live-time').addEventListener('click', () => {
+          previewTime = null;
+          renderTrack();
+        });
+      }
+
+      function renderPlanning() {
+        const mission = selectedMission();
+        if (!mission) return;
+        const now = Date.now();
+        const rows = mission.legs.map(leg => {
+          const start = asMillis(leg.startUtc);
+          const end = asMillis(leg.endUtc);
+          const state = now < start ? 'upcoming' : now >= end ? 'completed' : 'active';
+          const label = state === 'active' ? 'ACTIVE / LIVE' : state.toUpperCase();
+          return `
+            <tr data-status="${state}">
+              <td><span class="xmas-status-pill ${state}">${label}</span></td>
+              <td>${escapeHtml(leg.tz)}</td>
+              <td><strong>${escapeHtml(leg.countries.join(', '))}</strong><br><span style="color:var(--muted)">${escapeHtml(leg.airportsFixes)}</span></td>
+              <td>${escapeHtml(formatUtc(leg.startUtc))}<br><strong>${escapeHtml(formatEet(leg.startUtc))}</strong></td>
+              <td>${escapeHtml(formatUtc(leg.endUtc))}<br><strong>${escapeHtml(formatEet(leg.endUtc))}</strong></td>
+              <td>${durationText(leg.startUtc, leg.endUtc)}</td>
+              <td>${escapeHtml(leg.notes)}</td>
+            </tr>`;
+        }).join('');
+        planningContent.innerHTML = `
+          <div class="xmas-overview-card" style="margin-bottom:.9rem">
+            <span>${escapeHtml(mission.name)}</span>
+            <strong>${escapeHtml(mission.origin)} → ${escapeHtml(mission.destination)}</strong>
+            <div style="margin-top:.35rem;color:var(--muted)">${escapeHtml(formatUtc(mission.startUtc))} – ${escapeHtml(formatUtc(mission.endUtc))}</div>
+          </div>
+          <div class="xmas-planning-table-wrap">
+            <table class="xmas-planning-table">
+              <thead><tr>
+                <th>Status</th><th>Timezone</th><th>Countries / Major airports or fixes</th>
+                <th>Arrival / Start</th><th>Departure / End</th><th>Duration</th><th>Notes</th>
+              </tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }
+
+      function render() {
+        trackSelector.value = selectedMissionId;
+        planningSelector.value = selectedMissionId;
+        renderTrack();
+        renderPlanning();
+      }
+
+      function setMission(id) {
+        selectedMissionId = id;
+        previewTime = null;
+        render();
+      }
+
+      function syncFromData() {
+        const stored = window.CyberLifeData?.xmasMissions;
+        if (Array.isArray(stored) && stored.length) {
+          missions = stored;
+        } else {
+          missions = structuredClone(defaults);
+          if (window.CyberLifeData) {
+            window.CyberLifeData.xmasMissions = structuredClone(defaults);
+            window.cyberLifeAutoSave?.scheduleAutoSave();
+          }
+        }
+        render();
+      }
+
+      trackSelector.addEventListener('change', () => setMission(trackSelector.value));
+      planningSelector.addEventListener('change', () => setMission(planningSelector.value));
+      window.xmasMissionView = { render, syncFromData, getMissions: () => structuredClone(missions) };
+      render();
+      setInterval(() => {
+        const trackVisible = !document.getElementById('view-xmas-flight-path').hidden;
+        const planningVisible = !document.getElementById('view-xmas-flight-plans').hidden;
+        if (trackVisible && previewTime === null) renderTrack();
+        if (planningVisible) renderPlanning();
+      }, 30000);
     })();
 
     // Development diagram editor
@@ -7116,6 +7747,10 @@
         viewStarship && (viewStarship.hidden = true);
         viewFlightPlans && (viewFlightPlans.hidden = true);
         viewFlightPath && (viewFlightPath.hidden = true);
+        const viewXmasFlightPlans = document.getElementById('view-xmas-flight-plans');
+        viewXmasFlightPlans && (viewXmasFlightPlans.hidden = true);
+        const viewXmasFlightPath = document.getElementById('view-xmas-flight-path');
+        viewXmasFlightPath && (viewXmasFlightPath.hidden = true);
         viewAnnouncements && (viewAnnouncements.hidden = true);
         viewCalendar.hidden = true;
         viewPassengers.hidden = true;
@@ -7179,6 +7814,20 @@
           window.flightPathView?.render();
         }
         window.CyberLifeRouter.write('main/starship/flight-path');
+      }
+      function showXmasFlightPlans() {
+        hideAll();
+        const view = document.getElementById('view-xmas-flight-plans');
+        if (view) view.hidden = false;
+        window.xmasMissionView?.render();
+        window.CyberLifeRouter.write('main/starship/xmas-flight-plans');
+      }
+      function showXmasFlightPath() {
+        hideAll();
+        const view = document.getElementById('view-xmas-flight-path');
+        if (view) view.hidden = false;
+        window.xmasMissionView?.render();
+        window.CyberLifeRouter.write('main/starship/xmas-atlas-s1-track');
       }
       function showAnnouncements() {
         hideAll();
@@ -7368,7 +8017,10 @@
       menuStarship?.addEventListener('click', showStarship);
       menuFlightPlans?.addEventListener('click', showFlightPlans);
       menuFlightPath?.addEventListener('click', showFlightPath);
+      document.getElementById('menu-xmas-flight-plans')?.addEventListener('click', showXmasFlightPlans);
+      document.getElementById('menu-xmas-flight-path')?.addEventListener('click', showXmasFlightPath);
       flightPathPlans?.addEventListener('click', showFlightPlans);
+      document.getElementById('xmas-flight-path-plans')?.addEventListener('click', showXmasFlightPlans);
       menuAnnouncements?.addEventListener('click', showAnnouncements);
       menuCalendar.addEventListener('click', showCalendar);
       menuPassengers?.addEventListener('click', showPassengers);
@@ -7395,6 +8047,8 @@
       window.CyberLifeRouter.register('main/starship', showStarship);
       window.CyberLifeRouter.register('main/starship/flight-plans', showFlightPlans);
       window.CyberLifeRouter.register('main/starship/flight-path', showFlightPath);
+      window.CyberLifeRouter.register('main/starship/xmas-flight-plans', showXmasFlightPlans);
+      window.CyberLifeRouter.register('main/starship/xmas-atlas-s1-track', showXmasFlightPath);
       window.CyberLifeRouter.register('announcements', showAnnouncements);
       window.CyberLifeRouter.register('calendar', showCalendar);
       window.CyberLifeRouter.register('passengers', showPassengers);

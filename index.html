@@ -2997,7 +2997,7 @@
 
     /* Samsung Galaxy Z Fold 5 inner display in portrait: keep tablet proportions
        without applying the compact phone layout or changing desktop screens. */
-    @media (min-width: 800px) and (max-width: 900px) and (orientation: portrait) and (hover: none) {
+    @media (min-width: 600px) and (max-width: 900px) and (orientation: portrait) {
       .topbar {
         position: sticky
       }
@@ -3010,10 +3010,6 @@
         padding: .5rem 1rem
       }
 
-      .nav>div {
-        display: flex !important
-      }
-
       .nav .brand,
       .nav .btn,
       .nav .menu-btn,
@@ -3021,7 +3017,7 @@
         width: auto;
         margin: 0 !important;
         padding: .45rem .65rem !important;
-        font-size: .9rem
+        font-size: .82rem
       }
 
       #maintenance-btn {
@@ -3061,6 +3057,33 @@
       #view-main {
         min-height: calc(100vh - 180px);
         padding: 1.25rem 1rem 4rem
+      }
+
+      #view-main,
+      #view-starship,
+      #view-home,
+      #view-calendar,
+      #view-passengers,
+      #view-passengers-void,
+      #view-airos-status,
+      #view-airos-update,
+      #view-work-time,
+      #view-development-homestead,
+      #view-announcements,
+      #view-maintenance,
+      #view-population,
+      #view-company-state,
+      #view-servers-center,
+      #view-fraggile-transport,
+      #view-intelligence,
+      #view-app-log,
+      #view-email-pass,
+      #view-cyberlife-reports,
+      #view-crew,
+      #view-report {
+        max-width: 1180px;
+        margin-left: auto;
+        margin-right: auto
       }
 
       .main-page-intro h2 {
@@ -3127,6 +3150,72 @@
 
       #view-home .home-shortcut-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      #view-starship .home-shortcut-groups {
+        max-width: 760px;
+        margin: 1.5rem auto 0
+      }
+
+      #view-starship .home-shortcut-grid,
+      .flight-panel-grid,
+      .flight-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .flight-panel-grid,
+      .xmas-overview-grid {
+        width: 100%
+      }
+
+      .xmas-overview-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr))
+      }
+
+      .xmas-mission-path-inner {
+        min-width: 1160px
+      }
+
+      .calendar,
+      .starship-home,
+      #view-maintenance .maintenance-grid,
+      #view-development-homestead .home-content {
+        width: 100%
+      }
+
+      .calendar {
+        max-width: none
+      }
+
+      .app-footer {
+        display: flex;
+        grid-template-columns: none;
+        min-height: 44px;
+        padding: .75rem 1rem;
+        font-size: .82rem
+      }
+
+      .app-footer .footer-divider,
+      .app-footer-owner,
+      .app-footer>span:nth-of-type(2),
+      .app-footer-copyright {
+        display: inline
+      }
+
+      .app-footer-build {
+        margin-left: auto
+      }
+
+      .modal {
+        width: 92%;
+        max-width: 520px
+      }
+
+      .modal input,
+      .modal select,
+      .modal textarea,
+      .auth-modal-form input {
+        font-size: 16px
       }
     }
   </style>

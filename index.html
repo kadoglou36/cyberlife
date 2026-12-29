@@ -2995,6 +2995,144 @@
       }
     }
 
+    /* Galaxy Z Fold 5 portrait profile: unfolded display, without affecting standard phones or desktop. */
+    @media (min-width: 641px) and (max-width: 780px) and (min-height: 760px) and (orientation: portrait) {
+      .topbar {
+        padding-top: env(safe-area-inset-top, 0)
+      }
+
+      .nav {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .4rem;
+        padding: .45rem .55rem
+      }
+
+      .nav .brand,
+      .nav .btn,
+      .nav .menu-btn,
+      #maintenance-btn {
+        min-height: 42px;
+        padding: .5rem .3rem !important;
+        font-size: .74rem
+      }
+
+      #maintenance-btn {
+        grid-column: auto
+      }
+
+      .main {
+        padding: .65rem .65rem 4.5rem
+      }
+
+      #view-main,
+      #view-starship {
+        min-height: calc(100vh - 130px);
+        padding: 1rem .65rem 4.5rem
+      }
+
+      .main-page-intro {
+        margin-bottom: 1rem
+      }
+
+      .main-page-intro h2 {
+        font-size: 1.55rem
+      }
+
+      .main-landing-grid {
+        gap: .8rem
+      }
+
+      .main-landing-card {
+        min-height: 250px
+      }
+
+      .main-landing-content {
+        padding: 1.1rem
+      }
+
+      .main-landing-mark {
+        width: 68px;
+        height: 68px;
+        margin-bottom: .8rem;
+        border-radius: 19px;
+        font-size: 2.1rem
+      }
+
+      .main-landing-copy {
+        font-size: .96rem;
+        line-height: 1.5
+      }
+
+      .main-landing-action {
+        min-height: 44px;
+        padding: .65rem 1rem;
+        font-size: .92rem
+      }
+
+      .starship-home {
+        min-height: 0
+      }
+
+      #view-starship .home-shortcut-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        max-width: none;
+        margin: 0;
+        padding: 1rem
+      }
+
+      #view-starship .home-shortcut-group {
+        padding: .85rem
+      }
+
+      #view-starship .home-shortcut-grid {
+        grid-template-columns: 1fr;
+        gap: .55rem
+      }
+
+      #view-starship .home-shortcut,
+      #view-home .home-shortcut {
+        min-height: 52px
+      }
+
+      #view-home .home-content {
+        padding: 1.1rem .85rem
+      }
+
+      #view-home .home-shortcut-groups {
+        gap: .85rem;
+        margin-top: 0
+      }
+
+      #view-home .home-shortcut-group {
+        padding: .8rem
+      }
+
+      #view-home .home-shortcut-grid {
+        grid-template-columns: 1fr
+      }
+
+      .app-footer {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: center;
+        gap: .15rem .75rem;
+        min-height: 40px;
+        padding: .4rem .65rem calc(.4rem + env(safe-area-inset-bottom, 0));
+        font-size: .7rem
+      }
+
+      .app-footer .footer-divider,
+      .app-footer-owner {
+        display: none
+      }
+
+      .app-footer-build,
+      .app-footer-copyright {
+        margin-left: 0
+      }
+    }
+
   </style>
 </head>
 
@@ -4348,6 +4486,63 @@
         .wt-day { margin-bottom: 8px; border: 1px solid #e5e7eb; border-radius: 8px; min-height: 80px; }
         .wt-weekday { display: none; }
         .wt-settings-grid { grid-template-columns: 1fr; }
+      }
+      @media (min-width: 641px) and (max-width: 780px) and (min-height: 760px) and (orientation: portrait) {
+        .wt-app {
+          width: calc(100% - 24px);
+          gap: 10px;
+        }
+        .wt-topbar {
+          flex-wrap: nowrap;
+        }
+        .wt-top-actions {
+          flex-wrap: nowrap;
+        }
+        .wt-weekdays {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+        }
+        .wt-weekday {
+          display: block;
+          padding: 7px 2px;
+          font-size: 11px;
+        }
+        .wt-calendar {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          padding: 0;
+        }
+        .wt-day {
+          min-width: 0;
+          min-height: 104px;
+          margin-bottom: 0;
+          padding: 5px;
+          border: 0;
+          border-right: 1px solid #e5e7eb;
+          border-bottom: 1px solid #e5e7eb;
+          border-radius: 0;
+        }
+        .wt-day:nth-child(7n) {
+          border-right: 0;
+        }
+        .wt-day-top {
+          margin-bottom: 3px;
+          font-size: 14px;
+        }
+        .wt-day-slots {
+          overflow-wrap: anywhere;
+          font-size: 10px;
+          line-height: 1.3;
+        }
+        .wt-day-money {
+          font-size: 10px;
+          line-height: 1.25;
+        }
+        .wt-badge {
+          width: 16px;
+          height: 16px;
+          font-size: 9px;
+        }
       }
     </style>
 

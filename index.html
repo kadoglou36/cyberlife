@@ -3460,13 +3460,6 @@
         <div class="flight-plans-toolbar">
           <h2>🎄 Flight Planning</h2>
         </div>
-        <div class="xmas-mission-toolbar">
-          <label for="xmas-planning-mission">Mission</label>
-          <select class="xmas-mission-selector" id="xmas-planning-mission">
-            <option value="SANTA1">Christmas (SANTA1)</option>
-            <option value="VASILIS1">New Year (VASILIS1)</option>
-          </select>
-        </div>
         <div class="xmas-planning-content" id="xmas-planning-content"></div>
       </div>
     </section>
@@ -6969,8 +6962,7 @@
       const trackContent = document.getElementById('xmas-track-content');
       const planningContent = document.getElementById('xmas-planning-content');
       const trackSelector = document.getElementById('xmas-track-mission');
-      const planningSelector = document.getElementById('xmas-planning-mission');
-      if (!trackContent || !planningContent || !trackSelector || !planningSelector) return;
+      if (!trackContent || !planningContent || !trackSelector) return;
 
       const schedule = [
         [0, 90, 'UTC+14', 'Kiribati (Line Islands)', 'Kiribati (Line Islands)'],
@@ -7155,8 +7147,6 @@
               ? 'route-align-end'
               : '';
           const legStart = asMillis(item.startUtc);
-          const legEnd = asMillis(item.endUtc);
-          const stateClass = timestamp >= legEnd ? ' complete' : timestamp >= legStart ? ' active' : '';
           const country = item.countries[0]
             .replace(/\s*->.*$/, '')
             .replace('Germany Facilities (Mid-Mission Reload)', 'Germany Reload');
@@ -7174,7 +7164,7 @@
           const utcDeparture = stopEnd.slice(11, 16);
           const eetArrival = formatEet(stopStart).slice(-11).replace(' EET', '').slice(-5);
           const eetDeparture = formatEet(stopEnd).slice(-11).replace(' EET', '').slice(-5);
-          return `<span class="xmas-mission-waypoint ${rowClass} ${labelClass} ${labelPositionClass} ${alignmentClass}${stateClass}" style="--desktop-x:${position}%;--mobile-x:${mobileX}%;--mobile-y:${mobileY}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong class="xmas-waypoint-name">${escapeHtml(country)}</strong><strong class="xmas-waypoint-short" aria-hidden="true">${escapeHtml(compactCountry)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
+          return `<span class="xmas-mission-waypoint ${rowClass} ${labelClass} ${labelPositionClass} ${alignmentClass}" style="--desktop-x:${position}%;--mobile-x:${mobileX}%;--mobile-y:${mobileY}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong class="xmas-waypoint-name">${escapeHtml(country)}</strong><strong class="xmas-waypoint-short" aria-hidden="true">${escapeHtml(compactCountry)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
         }).join('');
 
         trackContent.innerHTML = `
@@ -7220,12 +7210,30 @@
         const inner = trackContent.querySelector('.xmas-mission-path-inner');
         const plane = trackContent.querySelector('.xmas-mission-plane');
         const routePath = trackContent.querySelector('.xmas-mission-path-mobile-route .route-progress');
+        const waypoints = [...inner.querySelectorAll('.xmas-mission-waypoint')];
+        const routeLength = routePath.getTotalLength();
+        let previousWaypointDistance = 0;
+        const waypointProgress = waypoints.map(waypoint => {
+          const targetX = parseFloat(waypoint.style.getPropertyValue('--mobile-x'));
+          const targetY = parseFloat(waypoint.style.getPropertyValue('--mobile-y'));
+          let closestDistance = previousWaypointDistance;
+          let closestError = Infinity;
+          for (let distance = previousWaypointDistance; distance <= routeLength; distance += 0.25) {
+            const point = routePath.getPointAtLength(distance);
+            const error = (point.x - targetX) ** 2 + (point.y - targetY) ** 2;
+            if (error < closestError) {
+              closestDistance = distance;
+              closestError = error;
+            }
+          }
+          previousWaypointDistance = closestDistance;
+          return closestDistance / routeLength * 100;
+        });
         const updateRouteProgress = progress => {
           inner.style.setProperty('--mission-progress', `${progress}%`);
           plane.setAttribute('aria-label', `${progress}% completed`);
           routePath.setAttribute('stroke-dasharray', `${progress} 100`);
 
-          const routeLength = routePath.getTotalLength();
           const distance = routeLength * (progress / 100);
           const point = routePath.getPointAtLength(distance);
           const before = routePath.getPointAtLength(Math.max(0, distance - 0.1));
@@ -7238,6 +7246,13 @@
           plane.style.left = `${point.x}%`;
           plane.style.top = `${point.y}%`;
           plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+          const activeWaypointIndex = progress >= 100
+            ? -1
+            : waypointProgress.findIndex(waypointPosition => waypointPosition >= progress);
+          waypoints.forEach((waypoint, index) => {
+            waypoint.classList.toggle('complete', progress >= 100 || index < activeWaypointIndex);
+            waypoint.classList.toggle('active', index === activeWaypointIndex);
+          });
         };
         updateRouteProgress(percentage);
 
@@ -7260,30 +7275,25 @@
       }
 
       function renderPlanning() {
-        const mission = selectedMission();
+        const mission = missions.find(item => item.id === 'SANTA1') || missions[0];
         if (!mission) return;
-        const now = Date.now();
         const rows = mission.legs.map(leg => {
-          const start = asMillis(leg.startUtc);
-          const end = asMillis(leg.endUtc);
-          const state = now < start ? 'upcoming' : now >= end ? 'completed' : 'active';
-          const label = state === 'active' ? 'ACTIVE / LIVE' : state.toUpperCase();
           return `
-            <tr data-status="${state}">
-              <td><span class="xmas-status-pill ${state}">${label}</span></td>
+            <tr data-status="upcoming">
+              <td><span class="xmas-status-pill upcoming">PLANNED</span></td>
               <td>${escapeHtml(leg.tz)}</td>
               <td><strong>${escapeHtml(leg.countries.join(', '))}</strong><br><span style="color:var(--muted)">${escapeHtml(leg.airportsFixes)}</span></td>
-              <td>${escapeHtml(formatUtc(leg.startUtc))}<br><strong>${escapeHtml(formatEet(leg.startUtc))}</strong></td>
-              <td>${escapeHtml(formatUtc(leg.endUtc))}<br><strong>${escapeHtml(formatEet(leg.endUtc))}</strong></td>
+              <td>UTC ${formatMissionClock(asMillis(leg.startUtc), 0)}<br><strong>EET ${formatMissionClock(asMillis(leg.startUtc), 120)}</strong></td>
+              <td>UTC ${formatMissionClock(asMillis(leg.endUtc), 0)}<br><strong>EET ${formatMissionClock(asMillis(leg.endUtc), 120)}</strong></td>
               <td>${durationText(leg.startUtc, leg.endUtc)}</td>
               <td>${escapeHtml(leg.notes)}</td>
             </tr>`;
         }).join('');
         planningContent.innerHTML = `
           <div class="xmas-overview-card" style="margin-bottom:.9rem">
-            <span>${escapeHtml(mission.name)}</span>
-            <strong>${escapeHtml(mission.origin)} → ${escapeHtml(mission.destination)}</strong>
-            <div style="margin-top:.35rem;color:var(--muted)">${escapeHtml(formatUtc(mission.startUtc))} – ${escapeHtml(formatUtc(mission.endUtc))}</div>
+            <span>Shared Christmas &amp; New Year schedule</span>
+            <strong>Atlas S1 · 24-hour route</strong>
+            <div style="margin-top:.35rem;color:var(--muted)">UTC 10:00–10:00 (+24h) · EET 12:00–12:00 (+24h)</div>
           </div>
           <div class="xmas-planning-table-wrap">
             <table class="xmas-planning-table">
@@ -7298,7 +7308,6 @@
 
       function render() {
         trackSelector.value = selectedMissionId;
-        planningSelector.value = selectedMissionId;
         renderTrack();
         renderPlanning();
       }
@@ -7325,7 +7334,6 @@
       }
 
       trackSelector.addEventListener('change', () => setMission(trackSelector.value));
-      planningSelector.addEventListener('change', () => setMission(planningSelector.value));
       window.xmasMissionView = { render, syncFromData, getMissions: () => structuredClone(missions) };
       render();
       setInterval(() => {

@@ -577,11 +577,6 @@
       transition: border-color .15s ease, background .15s ease, box-shadow .15s ease
     }
 
-    #view-starship .home-shortcut--full-width {
-      grid-column: 1 / -1;
-      justify-content: center
-    }
-
     #view-starship .home-shortcut:hover:not(:disabled) {
       border-color: #bfdbfe;
       background: #f8fafc;
@@ -3222,6 +3217,11 @@
         grid-template-columns: 1fr
       }
 
+      #view-xmas-flight-path .xmas-mission-path {
+        width: calc(100% + 44px);
+        margin-left: -22px
+      }
+
       #view-xmas-flight-path .xmas-mission-waypoint > span {
         width: 112px;
         font-size: .57rem;
@@ -3406,10 +3406,6 @@
           <section class="home-shortcut-group" aria-labelledby="home-group-xmas-starship">
             <h3 id="home-group-xmas-starship">XMAS</h3>
             <div class="home-shortcut-grid">
-              <button class="home-shortcut home-shortcut--full-width" type="button" disabled>
-                <span class="home-shortcut-icon" aria-hidden="true">📊</span>
-                <span class="home-shortcut-copy">Progress</span>
-              </button>
               <button class="home-shortcut" type="button" id="menu-xmas-flight-path">
                 <span class="home-shortcut-icon" aria-hidden="true">➤</span>
                 <span class="home-shortcut-copy">Atlas S1 Track</span>
@@ -7134,11 +7130,11 @@
           ? `${nextLeg.countries.join(', ')} — ${formatUtc(nextLeg.startUtc)}`
           : timestamp >= end ? 'No further waypoints.' : 'Return to base.';
         const foldRoute = window.matchMedia('(min-width: 641px) and (max-width: 780px) and (orientation: portrait)').matches;
-        const routeStartX = foldRoute ? 16 : 6;
-        const routeTopEndX = foldRoute ? 84 : 90;
-        const routeBottomEndX = foldRoute ? 84 : 94;
+        const routeStartX = foldRoute ? 12 : 6;
+        const routeTopEndX = foldRoute ? 88 : 90;
+        const routeBottomEndX = foldRoute ? 88 : 94;
         const routePathData = foldRoute
-          ? 'M16 16H84C96 16 96 50 84 50H16C4 50 4 84 16 84H84'
+          ? 'M12 16H88C98 16 98 50 88 50H12C2 50 2 84 12 84H88'
           : 'M6 16H90C96 16 96 50 90 50H6C0 50 0 84 6 84H94';
         const pathWaypoints = mission.legs.map((item, index) => {
           const position = 2.5 + (index / (mission.legs.length - 1)) * 95;
@@ -7171,10 +7167,13 @@
             'Greece': 'Greece',
             'Hawaii': 'Hawaii'
           }[country] || '';
-          const utcArrival = new Date(item.startUtc).toISOString().slice(11, 16);
-          const utcDeparture = new Date(item.endUtc).toISOString().slice(11, 16);
-          const eetArrival = formatEet(item.startUtc).slice(-11).replace(' EET', '').slice(-5);
-          const eetDeparture = formatEet(item.endUtc).slice(-11).replace(' EET', '').slice(-5);
+          const isResupply = item.countries[0] === 'Germany Facilities (Mid-Mission Reload)';
+          const stopStart = new Date(legStart + (isResupply ? 15 : 0) * 60000).toISOString();
+          const stopEnd = new Date(legStart + (isResupply ? 75 : 30) * 60000).toISOString();
+          const utcArrival = stopStart.slice(11, 16);
+          const utcDeparture = stopEnd.slice(11, 16);
+          const eetArrival = formatEet(stopStart).slice(-11).replace(' EET', '').slice(-5);
+          const eetDeparture = formatEet(stopEnd).slice(-11).replace(' EET', '').slice(-5);
           return `<span class="xmas-mission-waypoint ${rowClass} ${labelClass} ${labelPositionClass} ${alignmentClass}${stateClass}" style="--desktop-x:${position}%;--mobile-x:${mobileX}%;--mobile-y:${mobileY}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong class="xmas-waypoint-name">${escapeHtml(country)}</strong><strong class="xmas-waypoint-short" aria-hidden="true">${escapeHtml(compactCountry)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
         }).join('');
 

@@ -7212,22 +7212,29 @@
         const routePath = trackContent.querySelector('.xmas-mission-path-mobile-route .route-progress');
         const waypoints = [...inner.querySelectorAll('.xmas-mission-waypoint')];
         const routeLength = routePath.getTotalLength();
-        let previousWaypointDistance = 0;
+        const routeSamples = [];
+        for (let distance = 0; distance < routeLength; distance += 0.5) {
+          const point = routePath.getPointAtLength(distance);
+          routeSamples.push({ distance, x: point.x, y: point.y });
+        }
+        const routeEnd = routePath.getPointAtLength(routeLength);
+        routeSamples.push({ distance: routeLength, x: routeEnd.x, y: routeEnd.y });
+        let previousWaypointSample = 0;
         const waypointProgress = waypoints.map(waypoint => {
           const targetX = parseFloat(waypoint.style.getPropertyValue('--mobile-x'));
           const targetY = parseFloat(waypoint.style.getPropertyValue('--mobile-y'));
-          let closestDistance = previousWaypointDistance;
+          let closestSample = previousWaypointSample;
           let closestError = Infinity;
-          for (let distance = previousWaypointDistance; distance <= routeLength; distance += 0.25) {
-            const point = routePath.getPointAtLength(distance);
+          for (let sample = previousWaypointSample; sample < routeSamples.length; sample += 1) {
+            const point = routeSamples[sample];
             const error = (point.x - targetX) ** 2 + (point.y - targetY) ** 2;
             if (error < closestError) {
-              closestDistance = distance;
+              closestSample = sample;
               closestError = error;
             }
           }
-          previousWaypointDistance = closestDistance;
-          return closestDistance / routeLength * 100;
+          previousWaypointSample = closestSample;
+          return routeSamples[closestSample].distance / routeLength * 100;
         });
         const updateRouteProgress = progress => {
           inner.style.setProperty('--mission-progress', `${progress}%`);

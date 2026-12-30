@@ -577,6 +577,11 @@
       transition: border-color .15s ease, background .15s ease, box-shadow .15s ease
     }
 
+    #view-starship .home-shortcut--full-width {
+      grid-column: 1 / -1;
+      justify-content: center
+    }
+
     #view-starship .home-shortcut:hover:not(:disabled) {
       border-color: #bfdbfe;
       background: #f8fafc;
@@ -838,55 +843,34 @@
 
     .xmas-mission-path {
       position: relative;
-      height: 216px;
+      height: 330px;
       margin: 1.1rem 0 0;
-      overflow-x: auto;
-      overflow-y: hidden
+      overflow: hidden
     }
 
     .xmas-mission-path-inner {
       position: relative;
-      min-width: 1160px;
-      height: 216px
+      width: 100%;
+      min-width: 0;
+      height: 100%
     }
 
     .xmas-mission-path-line {
-      position: absolute;
-      top: 89px;
-      right: 32px;
-      left: 32px;
-      height: 4px;
-      border-radius: 999px;
-      background: #94a3b8
-    }
-
-    .xmas-mission-path-completed {
-      width: var(--mission-progress);
-      height: 100%;
-      border-radius: inherit;
-      background: #2563eb
-    }
-
-    .xmas-mission-path-remaining {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: var(--mission-progress);
-      border-top: 4px dashed #94a3b8;
-      animation: flight-path-forward 4s linear infinite
+      display: none
     }
 
     .xmas-mission-waypoint {
       position: absolute;
-      top: 82px;
-      width: 18px;
-      height: 18px;
-      border: 3px solid #fff;
+      z-index: 1;
+      top: var(--mobile-y);
+      left: var(--mobile-x);
+      width: 14px;
+      height: 14px;
+      border: 2px solid #fff;
       border-radius: 50%;
       background: #94a3b8;
       box-shadow: 0 0 0 2px #94a3b8;
-      transform: translateX(-50%)
+      transform: translate(-50%, -50%)
     }
 
     .xmas-mission-waypoint.complete {
@@ -895,18 +879,18 @@
     }
 
     .xmas-mission-waypoint.active {
-      width: 24px;
-      height: 24px;
-      top: 79px;
+      width: 18px;
+      height: 18px;
+      top: var(--mobile-y);
       background: #22c55e;
       box-shadow: 0 0 0 3px rgba(34, 197, 94, .25)
     }
 
     .xmas-mission-waypoint span {
       position: absolute;
-      top: 26px;
+      top: 14px;
       left: 50%;
-      width: 112px;
+      width: 130px;
       color: #475569;
       font-size: .68rem;
       line-height: 1.15;
@@ -916,8 +900,8 @@
     }
 
     .xmas-mission-waypoint:nth-child(even) span {
-      top: auto;
-      bottom: 26px
+      top: 14px;
+      bottom: auto
     }
 
     .xmas-waypoint-time {
@@ -931,18 +915,46 @@
     .xmas-mission-plane {
       position: absolute;
       z-index: 2;
-      top: 70px;
-      left: var(--mission-progress);
+      top: 0;
+      left: 0;
       display: grid;
       width: 32px;
       height: 32px;
       place-items: center;
-      border: 3px solid #fff;
-      border-radius: 50%;
-      background: #2563eb;
-      box-shadow: 0 0 0 2px #2563eb, 0 5px 12px rgba(37, 99, 235, .25);
-      color: #fff;
-      transform: translateX(-50%)
+      color: #f97316;
+      font-size: 24px;
+      text-shadow: -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 1px 1px #fff;
+      pointer-events: none;
+      transform: translate(-50%, -50%)
+    }
+
+    .xmas-mission-path-mobile-route {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    .xmas-mission-path-mobile-route .route-base {
+      fill: none;
+      stroke: #2563eb;
+      stroke-width: 4;
+      vector-effect: non-scaling-stroke
+    }
+
+    .xmas-mission-path-mobile-route .route-progress {
+      fill: none;
+      stroke: #2563eb;
+      stroke-width: 4;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke
+    }
+
+    .xmas-waypoint-short {
+      display: none
     }
 
     .xmas-planning-table-wrap {
@@ -999,6 +1011,104 @@
     .xmas-status-pill.upcoming {
       background: #dbeafe;
       color: #1d4ed8
+    }
+
+    @media (max-width: 640px) {
+      .xmas-mission-path {
+        height: 300px;
+        overflow: hidden
+      }
+
+      .xmas-mission-path-inner {
+        width: 100%;
+        min-width: 0;
+        height: 100%
+      }
+
+      .xmas-mission-path-mobile-route {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none
+      }
+
+      .xmas-mission-path-mobile-route .route-base {
+        fill: none;
+        stroke: #2563eb;
+        stroke-width: 4
+      }
+
+      .xmas-mission-path-mobile-route .route-progress {
+        fill: none;
+        stroke: #2563eb;
+        stroke-width: 4;
+        stroke-linecap: round
+      }
+
+      .xmas-mission-path-line {
+        display: none
+      }
+
+      .xmas-mission-waypoint {
+        top: var(--mobile-y);
+        left: var(--mobile-x);
+        z-index: 1;
+        width: 12px;
+        height: 12px;
+        border-width: 2px;
+        transform: translate(-50%, -50%)
+      }
+
+      .xmas-mission-path-inner .xmas-mission-waypoint.active {
+        top: var(--mobile-y);
+        width: 16px;
+        height: 16px
+      }
+
+      .xmas-mission-path-inner .xmas-mission-waypoint > span {
+        top: 14px;
+        bottom: auto;
+        width: auto;
+        font-size: .62rem;
+        line-height: 1.1;
+        white-space: nowrap
+      }
+
+      .xmas-mission-waypoint.route-waypoint-intermediate > span {
+        display: none
+      }
+
+      .xmas-mission-waypoint.route-row-bottom > span {
+        top: 14px
+      }
+
+      .xmas-mission-waypoint.route-align-start > span {
+        left: 0;
+        text-align: left;
+        transform: none
+      }
+
+      .xmas-mission-waypoint.route-align-end > span {
+        right: 0;
+        left: auto;
+        text-align: right;
+        transform: none
+      }
+
+      .xmas-waypoint-name {
+        display: none
+      }
+
+      .xmas-waypoint-short {
+        display: inline
+      }
+
+      .xmas-waypoint-time {
+        display: none
+      }
     }
 
     @media (max-width: 900px) {
@@ -3112,6 +3222,49 @@
         grid-template-columns: 1fr
       }
 
+      #view-xmas-flight-path .xmas-mission-waypoint > span {
+        width: 112px;
+        font-size: .57rem;
+        line-height: 1.08;
+        white-space: normal
+      }
+
+      #view-xmas-flight-path .xmas-waypoint-name {
+        display: inline
+      }
+
+      #view-xmas-flight-path .xmas-waypoint-short {
+        display: none
+      }
+
+      #view-xmas-flight-path .xmas-waypoint-time {
+        display: block;
+        font-size: .49rem
+      }
+
+      #view-xmas-flight-path .xmas-mission-waypoint.route-label-above > span {
+        top: auto;
+        bottom: 14px
+      }
+
+      #view-xmas-flight-path .xmas-mission-waypoint.route-label-below > span {
+        top: 14px;
+        bottom: auto
+      }
+
+      #view-xmas-flight-path .xmas-mission-waypoint.route-align-start > span {
+        left: 0;
+        text-align: left;
+        transform: none
+      }
+
+      #view-xmas-flight-path .xmas-mission-waypoint.route-align-end > span {
+        right: 0;
+        left: auto;
+        text-align: right;
+        transform: none
+      }
+
       .app-footer {
         display: grid;
         grid-template-columns: auto auto;
@@ -3253,6 +3406,10 @@
           <section class="home-shortcut-group" aria-labelledby="home-group-xmas-starship">
             <h3 id="home-group-xmas-starship">XMAS</h3>
             <div class="home-shortcut-grid">
+              <button class="home-shortcut home-shortcut--full-width" type="button" disabled>
+                <span class="home-shortcut-icon" aria-hidden="true">📊</span>
+                <span class="home-shortcut-copy">Progress</span>
+              </button>
               <button class="home-shortcut" type="button" id="menu-xmas-flight-path">
                 <span class="home-shortcut-icon" aria-hidden="true">➤</span>
                 <span class="home-shortcut-copy">Atlas S1 Track</span>
@@ -4553,8 +4710,8 @@
           <div class="wt-pill wt-money-pill">
             <span>Περίοδος</span>
             <div class="wt-money-row">
-              <strong id="wt-topMoney">0,00 €</strong>
-              <button id="wt-moneyToggle" class="wt-money-toggle" type="button" aria-label="Απόκρυψη ποσού" aria-pressed="false" title="Απόκρυψη ποσού">
+              <strong id="wt-topMoney">WIP</strong>
+              <button id="wt-moneyToggle" class="wt-money-toggle" type="button" aria-label="Εμφάνιση ποσού" aria-pressed="true" title="Εμφάνιση ποσού">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
@@ -5658,6 +5815,7 @@
         flightPlans: [],
         xmasFlightPlans: [],
         xmasMissions: [],
+        xmasMissionScheduleVersion: 0,
 
         // 🧠 Intelligence
         intelligence: [],
@@ -5807,6 +5965,9 @@
             if (Array.isArray(value.flightPlans)) window.CyberLifeData.flightPlans = value.flightPlans;
             if (Array.isArray(value.xmasFlightPlans)) window.CyberLifeData.xmasFlightPlans = value.xmasFlightPlans;
             if (Array.isArray(value.xmasMissions)) window.CyberLifeData.xmasMissions = value.xmasMissions;
+            if (Number.isInteger(value.xmasMissionScheduleVersion)) {
+              window.CyberLifeData.xmasMissionScheduleVersion = value.xmasMissionScheduleVersion;
+            }
             window.xmasMissionView?.syncFromData();
             if (Array.isArray(value.intelligence)) window.CyberLifeData.intelligence = value.intelligence;
             if (Array.isArray(value.fraggileTransport)) window.CyberLifeData.fraggileTransport = value.fraggileTransport;
@@ -6815,59 +6976,65 @@
       const planningSelector = document.getElementById('xmas-planning-mission');
       if (!trackContent || !planningContent || !trackSelector || !planningSelector) return;
 
+      const schedule = [
+        [0, 90, 'UTC+14', 'Kiribati (Line Islands)', 'Kiribati (Line Islands)'],
+        [90, 180, 'UTC+13', 'New Zealand, Samoa, Tonga', 'Pacific'],
+        [180, 270, 'UTC+11', 'Eastern Australia', 'Eastern Australia'],
+        [270, 360, 'UTC+9', 'Japan, South Korea', 'Japan and South Korea'],
+        [360, 450, 'UTC+8', 'China, Singapore, Philippines, Western Australia', 'China, Singapore, Philippines, Western Australia'],
+        [450, 540, 'UTC+5:30', 'India, Sri Lanka', 'India and Sri Lanka'],
+        [540, 630, 'UTC+4', 'UAE, Oman, Georgia', 'UAE, Oman and Georgia'],
+        [630, 720, 'UTC+3', 'Russia, Turkey, Saudi Arabia', 'Russia, Turkey and Saudi Arabia'],
+        [720, 810, 'UTC+1', 'Germany Facilities (Mid-Mission Reload)', 'Germany resupply'],
+        [810, 900, 'UTC+2', 'Greece, Cyprus, Egypt, Finland, Romania, Bulgaria', 'Greece, Cyprus, Egypt, Finland, Romania, Bulgaria'],
+        [900, 990, 'UTC+1', 'Germany, Italy, France, Spain, Netherlands, Poland', 'Germany, Italy, France, Spain, Netherlands, Poland'],
+        [990, 1080, 'UTC+0', 'United Kingdom, Ireland, Portugal, Iceland', 'United Kingdom, Ireland, Portugal, Iceland'],
+        [1080, 1170, 'UTC-3', 'Brazil, Argentina, Uruguay', 'Brazil, Argentina, Uruguay'],
+        [1170, 1260, 'UTC-5', 'Eastern US, Canada, Colombia', 'Eastern US, Canada, Colombia'],
+        [1260, 1350, 'UTC-8', 'Western US, Western Canada', 'Western US and Western Canada'],
+        [1350, 1440, 'UTC-10', 'Hawaii -> RTB Base', 'Hawaii to RTB Base']
+      ];
+
+      function formatMissionClock(startMillis, offsetMinutes) {
+        return new Date(startMillis + offsetMinutes * 60000).toISOString().slice(11, 16);
+      }
+
+      function createMission(id, name, date, origin, destination) {
+        const startMillis = Date.parse(`${date}T10:00:00Z`);
+        const endMillis = startMillis + 24 * 60 * 60 * 1000;
+        const legs = schedule.map(([startMinute, endMinute, tz, countries, routeDetails]) => {
+          const endDropMinute = startMinute + 30;
+          const notes = startMinute === 720
+            ? 'Transit to Germany (15m): UTC 22:00-22:15, EET 00:00-00:15; reload / resupply (1h): UTC 22:15-23:15, EET 00:15-01:15; transit to Greece (15m): UTC 23:15-23:30, EET 01:15-01:30.'
+            : `Fast-rope elf drop (30m): UTC ${formatMissionClock(startMillis, startMinute)}-${formatMissionClock(startMillis, endDropMinute)}, EET ${formatMissionClock(startMillis, startMinute + 120)}-${formatMissionClock(startMillis, endDropMinute + 120)}; transit & prep (1h): UTC ${formatMissionClock(startMillis, endDropMinute)}-${formatMissionClock(startMillis, endMinute)}, EET ${formatMissionClock(startMillis, endDropMinute + 120)}-${formatMissionClock(startMillis, endMinute + 120)}.`;
+          const activity = startMinute === 720
+            ? `${routeDetails}: transit to Germany (15m), reload / resupply (1h), transit to Greece (15m)`
+            : `${routeDetails}: elf drop (30m), transit & prep (1h)`;
+          return [
+            new Date(startMillis + startMinute * 60000).toISOString(),
+            new Date(startMillis + endMinute * 60000).toISOString(),
+            tz,
+            countries,
+            activity,
+            notes
+          ];
+        });
+
+        return {
+          id,
+          name,
+          mode: 'Stealth overflight - no airports',
+          origin,
+          destination,
+          startUtc: new Date(startMillis).toISOString(),
+          endUtc: new Date(endMillis).toISOString(),
+          legs
+        };
+      }
+
       const defaults = [
-        {
-          id: 'SANTA1',
-          name: 'Christmas Run - SANTA1',
-          mode: 'Stealth overflight',
-          origin: 'North Pole / Arctic Sector',
-          destination: 'Arctic Sector / RTB',
-          startUtc: '2026-12-24T10:00:00Z',
-          endUtc: '2026-12-25T11:00:00Z',
-          legs: [
-            ['2026-12-24T10:00:00Z', '2026-12-24T11:00:00Z', 'UTC+14', 'Kiribati (Line Islands)', 'Kiribati Line Islands corridor', 'High-altitude stealth entry, first midnight drop'],
-            ['2026-12-24T11:00:00Z', '2026-12-24T13:00:00Z', 'UTC+13', 'New Zealand, Samoa, Tonga', 'Pacific sweep', 'Simultaneous elf rope-drops'],
-            ['2026-12-24T13:00:00Z', '2026-12-24T15:00:00Z', 'UTC+11', 'Eastern Australia', 'Sydney & Melbourne', 'Coastal corridor over Sydney and Melbourne'],
-            ['2026-12-24T15:00:00Z', '2026-12-24T16:00:00Z', 'UTC+9', 'Japan, South Korea', 'Tokyo, Seoul urban grids', 'Urban grid rope extraction, zero radar signature'],
-            ['2026-12-24T16:00:00Z', '2026-12-24T18:30:00Z', 'UTC+8', 'China, Singapore, Philippines, Western Australia', 'Megacity multi-wave corridor', 'Heavy multi-wave deployment'],
-            ['2026-12-24T18:30:00Z', '2026-12-24T20:00:00Z', 'UTC+5:30', 'India, Sri Lanka', 'South Asia corridor', 'Half-hour offset corridor, rapid rooftop drops'],
-            ['2026-12-24T20:00:00Z', '2026-12-24T21:00:00Z', 'UTC+4', 'UAE, Oman, Georgia', 'Gulf and Caucasus corridor', 'Desert thermal masking, silent descent'],
-            ['2026-12-24T21:00:00Z', '2026-12-24T22:00:00Z', 'UTC+3', 'Russia, Turkey, Saudi Arabia', 'Northern and Eurasian transit', 'Northern and Eurasian transit'],
-            ['2026-12-24T22:00:00Z', '2026-12-24T23:00:00Z', 'UTC+2', 'Greece, Cyprus, Egypt, Finland, Romania, Bulgaria', 'Karystos and mainland Greece', 'Direct overflight across Karystos and mainland Greece'],
-            ['2026-12-24T23:00:00Z', '2026-12-25T00:00:00Z', 'UTC+1', 'Germany, Italy, France, Spain, Netherlands, Poland', 'Central Europe corridor', 'Synchronized Central European rope-drop wave'],
-            ['2026-12-25T00:00:00Z', '2026-12-25T03:00:00Z', 'UTC+0', 'United Kingdom, Ireland, Portugal, Iceland', 'Atlantic edge', 'Cloud-cover stealth overflight to Atlantic edge'],
-            ['2026-12-25T03:00:00Z', '2026-12-25T05:00:00Z', 'UTC-3', 'Brazil, Argentina, Uruguay', 'South American night corridor', 'South American night corridor'],
-            ['2026-12-25T05:00:00Z', '2026-12-25T08:00:00Z', 'UTC-5', 'Eastern US, Canada, Colombia', 'Eastern metro and suburban corridor', 'High-speed suburban and metro rope sweeps'],
-            ['2026-12-25T08:00:00Z', '2026-12-25T10:00:00Z', 'UTC-8', 'Western US, Western Canada', 'Pacific coast', 'Pacific coast stealth run'],
-            ['2026-12-25T10:00:00Z', '2026-12-25T11:00:00Z', 'UTC-10', 'Hawaii -> RTB Arctic Sector', 'Hawaii to Arctic RTB', 'Final drop and cloaked return to base']
-          ]
-        },
-        {
-          id: 'VASILIS1',
-          name: 'New Year Run - VASILIS1',
-          mode: 'Stealth overflight',
-          origin: 'Eastern Mediterranean / Anatolia',
-          destination: 'RTB Base',
-          startUtc: '2026-12-31T10:00:00Z',
-          endUtc: '2027-01-01T11:00:00Z',
-          legs: [
-            ['2026-12-31T10:00:00Z', '2026-12-31T11:00:00Z', 'UTC+14', 'Kiribati', 'Kiribati corridor', 'First 2027 stealth entry'],
-            ['2026-12-31T11:00:00Z', '2026-12-31T13:00:00Z', 'UTC+13', 'New Zealand', 'New Zealand corridor', 'Above fireworks ceiling, rapid rope drops'],
-            ['2026-12-31T13:00:00Z', '2026-12-31T15:00:00Z', 'UTC+11', 'Australia', 'Diaspora hubs', 'High-altitude pass over diaspora hubs'],
-            ['2026-12-31T15:00:00Z', '2026-12-31T16:00:00Z', 'UTC+9', 'Japan, South Korea', 'Tokyo and Seoul corridor', 'Night-vision extraction and gift delivery'],
-            ['2026-12-31T16:00:00Z', '2026-12-31T18:30:00Z', 'UTC+8', 'China, Singapore', 'East Asia corridor', 'Smoke-screened overflight, zero landing'],
-            ['2026-12-31T18:30:00Z', '2026-12-31T20:00:00Z', 'UTC+5:30', 'India', 'India corridor', 'Half-hour slot, simultaneous house drops'],
-            ['2026-12-31T20:00:00Z', '2026-12-31T21:00:00Z', 'UTC+4', 'UAE (Dubai)', 'Dubai airspace', 'Above pyrotechnic plume, cloaked transit'],
-            ['2026-12-31T21:00:00Z', '2026-12-31T22:00:00Z', 'UTC+3', 'Turkey, Russia', 'Cross-border corridor', 'Cross-border stealth sweep'],
-            ['2026-12-31T22:00:00Z', '2026-12-31T23:00:00Z', 'UTC+2', 'Cyprus, Greece', 'Karystos and Greece', 'Low-cloak pass over Karystos and Greece, Vasilopita drop'],
-            ['2026-12-31T23:00:00Z', '2027-01-01T00:00:00Z', 'UTC+1', 'Germany, Italy, France, Spain', 'Central Europe corridor', 'European overflight wave'],
-            ['2027-01-01T00:00:00Z', '2027-01-01T03:00:00Z', 'UTC+0', 'United Kingdom, Ireland, Portugal', 'Atlantic stealth corridor', 'Atlantic stealth corridor'],
-            ['2027-01-01T03:00:00Z', '2027-01-01T05:00:00Z', 'UTC-3', 'Brazil, Argentina', 'Southern hemisphere corridor', 'Southern hemisphere rope drops'],
-            ['2027-01-01T05:00:00Z', '2027-01-01T08:00:00Z', 'UTC-5', 'Eastern US, Canada', 'East Coast corridor', 'East Coast overflight, zero ground contact'],
-            ['2027-01-01T08:00:00Z', '2027-01-01T10:00:00Z', 'UTC-8', 'Western US, Western Canada', 'West Coast corridor', 'West Coast stealth sweep'],
-            ['2027-01-01T10:00:00Z', '2027-01-01T11:00:00Z', 'UTC-10', 'Hawaii -> RTB Base', 'Hawaii to RTB Base', 'Final drops and cloaked return']
-          ]
-        }
+        createMission('SANTA1', 'Christmas Run - SANTA1', '2026-12-24', 'North Pole / Arctic Sector', 'RTB Base'),
+        createMission('VASILIS1', 'New Year Run - VASILIS1', '2026-12-31', 'Eastern Mediterranean / Anatolia', 'RTB Base')
       ].map(normalizeMission);
 
       function normalizeMission(mission) {
@@ -6966,17 +7133,49 @@
         const next = nextLeg
           ? `${nextLeg.countries.join(', ')} — ${formatUtc(nextLeg.startUtc)}`
           : timestamp >= end ? 'No further waypoints.' : 'Return to base.';
+        const foldRoute = window.matchMedia('(min-width: 641px) and (max-width: 780px) and (orientation: portrait)').matches;
+        const routeStartX = foldRoute ? 16 : 6;
+        const routeTopEndX = foldRoute ? 84 : 90;
+        const routeBottomEndX = foldRoute ? 84 : 94;
+        const routePathData = foldRoute
+          ? 'M16 16H84C96 16 96 50 84 50H16C4 50 4 84 16 84H84'
+          : 'M6 16H90C96 16 96 50 90 50H6C0 50 0 84 6 84H94';
         const pathWaypoints = mission.legs.map((item, index) => {
           const position = 2.5 + (index / (mission.legs.length - 1)) * 95;
+          const mobileX = index < 8
+            ? routeStartX + (index / 7) * (routeTopEndX - routeStartX)
+            : index === 8
+              ? 50
+              : routeStartX + ((index - 9) / 6) * (routeBottomEndX - routeStartX);
+          const mobileY = index < 8 ? 16 : index === 8 ? 50 : 84;
+          const rowClass = index < 8 ? 'route-row-top' : index === 8 ? 'route-row-middle' : 'route-row-bottom';
+          const labelClass = [0, 7, 8, 9, 15].includes(index)
+            ? 'route-label-endpoint'
+            : 'route-waypoint-intermediate';
+          const labelPositionClass = index % 2 === 0 ? 'route-label-above' : 'route-label-below';
+          const alignmentClass = index === 0 || index === 9
+            ? 'route-align-start'
+            : index === 7 || index === 15
+              ? 'route-align-end'
+              : '';
           const legStart = asMillis(item.startUtc);
           const legEnd = asMillis(item.endUtc);
           const stateClass = timestamp >= legEnd ? ' complete' : timestamp >= legStart ? ' active' : '';
-          const country = item.countries[0].replace(/\s*->.*$/, '');
+          const country = item.countries[0]
+            .replace(/\s*->.*$/, '')
+            .replace('Germany Facilities (Mid-Mission Reload)', 'Germany Reload');
+          const compactCountry = {
+            'Kiribati (Line Islands)': 'Kiribati',
+            'Russia': 'Russia',
+            'Germany Reload': 'Reload - Germany',
+            'Greece': 'Greece',
+            'Hawaii': 'Hawaii'
+          }[country] || '';
           const utcArrival = new Date(item.startUtc).toISOString().slice(11, 16);
           const utcDeparture = new Date(item.endUtc).toISOString().slice(11, 16);
           const eetArrival = formatEet(item.startUtc).slice(-11).replace(' EET', '').slice(-5);
           const eetDeparture = formatEet(item.endUtc).slice(-11).replace(' EET', '').slice(-5);
-          return `<span class="xmas-mission-waypoint${stateClass}" style="left:${position}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong>${escapeHtml(country)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
+          return `<span class="xmas-mission-waypoint ${rowClass} ${labelClass} ${labelPositionClass} ${alignmentClass}${stateClass}" style="--desktop-x:${position}%;--mobile-x:${mobileX}%;--mobile-y:${mobileY}%" title="${escapeHtml(item.countries.join(', '))}"><span><strong class="xmas-waypoint-name">${escapeHtml(country)}</strong><strong class="xmas-waypoint-short" aria-hidden="true">${escapeHtml(compactCountry)}</strong><small class="xmas-waypoint-time">UTC ${escapeHtml(utcArrival)}–${escapeHtml(utcDeparture)}<br>EET ${escapeHtml(eetArrival)}–${escapeHtml(eetDeparture)}</small></span></span>`;
         }).join('');
 
         trackContent.innerHTML = `
@@ -6988,12 +7187,12 @@
             <div class="flight-path-status">${escapeHtml(statusDetails)} · ${previewTime === null ? 'Live system time' : 'Preview mode'}</div>
             <div class="xmas-mission-path" aria-label="Mission route progress">
               <div class="xmas-mission-path-inner" style="--mission-progress:${percentage}%">
-                <div class="xmas-mission-path-line">
-                  <div class="xmas-mission-path-completed"></div>
-                  <div class="xmas-mission-path-remaining"></div>
-                </div>
+                <svg class="xmas-mission-path-mobile-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="route-base" d="${routePathData}"></path>
+                  <path class="route-progress" d="${routePathData}" pathLength="100" style="stroke-dasharray:${percentage} 100"></path>
+                </svg>
+                <span class="xmas-mission-plane" aria-label="${percentage}% completed">➤</span>
                 ${pathWaypoints}
-                <span class="xmas-mission-plane" aria-label="${percentage}% completed">✈</span>
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;margin-top:.1rem;font-size:.82rem;color:var(--muted)">
@@ -7019,15 +7218,36 @@
             <div id="xmas-preview-label" style="margin-top:.5rem;color:#475569">${escapeHtml(formatUtc(new Date(timestamp).toISOString()))} · ${escapeHtml(formatEet(new Date(timestamp).toISOString()))}</div>
           </div>`;
 
+        const inner = trackContent.querySelector('.xmas-mission-path-inner');
+        const plane = trackContent.querySelector('.xmas-mission-plane');
+        const routePath = trackContent.querySelector('.xmas-mission-path-mobile-route .route-progress');
+        const updateRouteProgress = progress => {
+          inner.style.setProperty('--mission-progress', `${progress}%`);
+          plane.setAttribute('aria-label', `${progress}% completed`);
+          routePath.setAttribute('stroke-dasharray', `${progress} 100`);
+
+          const routeLength = routePath.getTotalLength();
+          const distance = routeLength * (progress / 100);
+          const point = routePath.getPointAtLength(distance);
+          const before = routePath.getPointAtLength(Math.max(0, distance - 0.1));
+          const after = routePath.getPointAtLength(Math.min(routeLength, distance + 0.1));
+          const bounds = inner.getBoundingClientRect();
+          const angle = Math.atan2(
+            (after.y - before.y) * bounds.height / 100,
+            (after.x - before.x) * bounds.width / 100
+          ) * (180 / Math.PI);
+          plane.style.left = `${point.x}%`;
+          plane.style.top = `${point.y}%`;
+          plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+        };
+        updateRouteProgress(percentage);
+
         document.getElementById('xmas-preview-slider').addEventListener('input', event => {
           previewTime = Number(event.target.value);
           const missionStart = asMillis(mission.startUtc);
           const missionEnd = asMillis(mission.endUtc);
           const progress = Math.round(Math.min(1, Math.max(0, (previewTime - missionStart) / (missionEnd - missionStart))) * 100);
-          const inner = trackContent.querySelector('.xmas-mission-path-inner');
-          const plane = trackContent.querySelector('.xmas-mission-plane');
-          inner.style.setProperty('--mission-progress', `${progress}%`);
-          plane.setAttribute('aria-label', `${progress}% completed`);
+          updateRouteProgress(progress);
           document.getElementById('xmas-preview-label').textContent = `${formatUtc(new Date(previewTime).toISOString())} · ${formatEet(new Date(previewTime).toISOString())}`;
           trackContent.querySelector('.xmas-overview-grid').previousElementSibling.querySelector('.flight-path-status').textContent = 'Preview mode';
         });
@@ -7069,7 +7289,7 @@
           <div class="xmas-planning-table-wrap">
             <table class="xmas-planning-table">
               <thead><tr>
-                <th>Status</th><th>Timezone</th><th>Countries / Major airports or fixes</th>
+                <th>Status</th><th>Timezone</th><th>Countries / Activity</th>
                 <th>Arrival / Start</th><th>Departure / End</th><th>Duration</th><th>Notes</th>
               </tr></thead>
               <tbody>${rows}</tbody>
@@ -7092,12 +7312,13 @@
 
       function syncFromData() {
         const stored = window.CyberLifeData?.xmasMissions;
-        if (Array.isArray(stored) && stored.length) {
+        if (window.CyberLifeData?.xmasMissionScheduleVersion === 1 && Array.isArray(stored) && stored.length) {
           missions = stored;
         } else {
           missions = structuredClone(defaults);
           if (window.CyberLifeData) {
             window.CyberLifeData.xmasMissions = structuredClone(defaults);
+            window.CyberLifeData.xmasMissionScheduleVersion = 1;
             window.cyberLifeAutoSave?.scheduleAutoSave();
           }
         }
@@ -11493,7 +11714,7 @@
         settings: { defaultRate: 4, periodStartDay: 1 },
         viewDate: new Date(),
         selectedDate: toDateKey(new Date()),
-        moneyHidden: false
+        moneyHidden: true
       };
 
       const el = {

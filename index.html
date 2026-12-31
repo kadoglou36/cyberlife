@@ -5445,8 +5445,15 @@
     <span class="app-footer-build" id="app-footer-build" hidden>Build <span id="app-footer-build-id">—</span><span
         id="app-footer-build-check" class="app-footer-build-check" aria-hidden="true"></span></span>
     <span class="app-footer-owner">Vangelis Kadoglou · ID 152400</span>
-    <span class="app-footer-copyright">2001-2026 CyberLife. All rights reserved.</span>
+    <span class="app-footer-copyright" id="app-footer-copyright">2001-2027 CyberLife. All rights reserved.</span>
   </footer>
+  <script>
+    (function () {
+      const copyright = document.getElementById('app-footer-copyright');
+      if (!copyright) return;
+      copyright.textContent = `2001-${new Date().getFullYear()} CyberLife. All rights reserved.`;
+    })();
+  </script>
   <script>
     (function () {
       const link = document.getElementById('app-footer-build');

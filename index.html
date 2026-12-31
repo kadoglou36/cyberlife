@@ -5469,6 +5469,7 @@
       try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { }
       if (cached && cached.sha) show(cached.sha);
       let timer = null;
+      let failureCount = 0;
       // no-cache revalidates via ETag, so each check returns fresh data and 304s don't count against the API rate limit
       // the unlock token raises the API limit from 60 to 5000 requests/hour
       const getJson = url => {
@@ -5485,6 +5486,7 @@
         try {
           const commit = await getJson(API + 'main');
           if (!commit || !commit.sha) throw new Error('no commit');
+          failureCount = 0;
           show(commit.sha);
           try { localStorage.setItem(CACHE_KEY, JSON.stringify({ sha: commit.sha })); } catch (e) { }
           // GitHub Pages deployments report as check runs on the commit
@@ -5500,9 +5502,13 @@
           }
           else setState('pending', 'Deploying…');
         } catch (e) {
+          failureCount += 1;
           setState('unknown', 'Deployment status unavailable');
         }
-        timer = setTimeout(refresh, deploying ? 2 * 1000 : 10 * 1000);
+        const retryDelay = failureCount > 0
+          ? Math.min(60 * 1000, 15 * 1000 * failureCount)
+          : deploying ? 2 * 1000 : 10 * 1000;
+        timer = setTimeout(refresh, retryDelay);
       };
       refresh();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
@@ -6994,10 +7000,14 @@
           const endDropMinute = startMinute + 30;
           const notes = startMinute === 720
             ? 'Transit to Germany (15m): UTC 22:00-22:15, EET 00:00-00:15; reload / resupply (1h): UTC 22:15-23:15, EET 00:15-01:15; transit to Greece (15m): UTC 23:15-23:30, EET 01:15-01:30.'
-            : `Fast-rope elf drop (30m): UTC ${formatMissionClock(startMillis, startMinute)}-${formatMissionClock(startMillis, endDropMinute)}, EET ${formatMissionClock(startMillis, startMinute + 120)}-${formatMissionClock(startMillis, endDropMinute + 120)}; transit & prep (1h): UTC ${formatMissionClock(startMillis, endDropMinute)}-${formatMissionClock(startMillis, endMinute)}, EET ${formatMissionClock(startMillis, endDropMinute + 120)}-${formatMissionClock(startMillis, endMinute + 120)}.`;
+            : startMinute === 1350
+              ? `Fast-rope elf drop (30m): UTC ${formatMissionClock(startMillis, startMinute)}-${formatMissionClock(startMillis, endDropMinute)}, EET ${formatMissionClock(startMillis, startMinute + 120)}-${formatMissionClock(startMillis, endDropMinute + 120)}; return to base (1h): UTC ${formatMissionClock(startMillis, endDropMinute)}-${formatMissionClock(startMillis, endMinute)}, EET ${formatMissionClock(startMillis, endDropMinute + 120)}-${formatMissionClock(startMillis, endMinute + 120)}.`
+              : `Fast-rope elf drop (30m): UTC ${formatMissionClock(startMillis, startMinute)}-${formatMissionClock(startMillis, endDropMinute)}, EET ${formatMissionClock(startMillis, startMinute + 120)}-${formatMissionClock(startMillis, endDropMinute + 120)}; transit & prep (1h): UTC ${formatMissionClock(startMillis, endDropMinute)}-${formatMissionClock(startMillis, endMinute)}, EET ${formatMissionClock(startMillis, endDropMinute + 120)}-${formatMissionClock(startMillis, endMinute + 120)}.`;
           const activity = startMinute === 720
             ? `${routeDetails}: transit to Germany (15m), reload / resupply (1h), transit to Greece (15m)`
-            : `${routeDetails}: elf drop (30m), transit & prep (1h)`;
+            : startMinute === 1350
+              ? `${routeDetails}: elf drop (30m), return to base (1h)`
+              : `${routeDetails}: elf drop (30m), transit & prep (1h)`;
           return [
             new Date(startMillis + startMinute * 60000).toISOString(),
             new Date(startMillis + endMinute * 60000).toISOString(),
@@ -7011,7 +7021,7 @@
         return {
           id,
           name,
-          mode: 'Stealth overflight - no airports',
+          mode: '24h stealth overflight - no airports - fast-roping elves',
           origin,
           destination,
           startUtc: new Date(startMillis).toISOString(),
@@ -7020,9 +7030,13 @@
         };
       }
 
+      const seasonDate = new Date();
+      const seasonYear = seasonDate.getMonth() === 0
+        ? seasonDate.getFullYear() - 1
+        : seasonDate.getFullYear();
       const defaults = [
-        createMission('SANTA1', 'Christmas Run - SANTA1', '2026-12-24', 'North Pole / Arctic Sector', 'RTB Base'),
-        createMission('VASILIS1', 'New Year Run - VASILIS1', '2026-12-31', 'Eastern Mediterranean / Anatolia', 'RTB Base')
+        createMission('SANTA1', 'Christmas Run - SANTA1', `${seasonYear}-12-24`, 'North Pole / Arctic Sector', 'RTB Base'),
+        createMission('VASILIS1', 'New Year Run - VASILIS1', `${seasonYear}-12-31`, 'Eastern Mediterranean / Anatolia', 'RTB Base')
       ].map(normalizeMission);
 
       function normalizeMission(mission) {
@@ -7047,8 +7061,24 @@
       }
 
       let missions = structuredClone(defaults);
-      let selectedMissionId = 'SANTA1';
+      let automaticMissionSelection = true;
+      let selectedMissionId = missionIdForTime(Date.now());
       let previewTime = null;
+
+      function missionIdForTime(timestamp) {
+        const timedMissions = missions
+          .map(mission => ({
+            id: mission.id,
+            start: asMillis(mission.startUtc),
+            end: asMillis(mission.endUtc)
+          }))
+          .filter(mission => Number.isFinite(mission.start) && Number.isFinite(mission.end))
+          .sort((a, b) => a.start - b.start);
+        const active = timedMissions.find(mission => timestamp >= mission.start && timestamp < mission.end);
+        const upcoming = timedMissions.find(mission => timestamp < mission.start);
+        const latestCompleted = [...timedMissions].reverse().find(mission => timestamp >= mission.end);
+        return active?.id || upcoming?.id || latestCompleted?.id || missions[0]?.id || null;
+      }
 
       function selectedMission() {
         return missions.find(mission => mission.id === selectedMissionId) || missions[0];
@@ -7236,12 +7266,35 @@
           previousWaypointSample = closestSample;
           return routeSamples[closestSample].distance / routeLength * 100;
         });
-        const updateRouteProgress = progress => {
-          inner.style.setProperty('--mission-progress', `${progress}%`);
-          plane.setAttribute('aria-label', `${progress}% completed`);
-          routePath.setAttribute('stroke-dasharray', `${progress} 100`);
+        const updateRouteProgress = timestamp => {
+          const timeProgress = Math.min(1, Math.max(0, (timestamp - start) / (end - start)));
+          const activeWaypointIndex = timestamp < start
+            ? -1
+            : timestamp >= end
+              ? mission.legs.length - 1
+              : mission.legs.findIndex(item =>
+                  timestamp >= asMillis(item.startUtc) && timestamp < asMillis(item.endUtc)
+                );
+          const interpolationWaypointIndex = Math.min(activeWaypointIndex + 1, waypointProgress.length - 1);
+          const legProgress = activeWaypointIndex < 0 || activeWaypointIndex === mission.legs.length - 1
+            ? 1
+            : Math.min(1, Math.max(0,
+                (timestamp - asMillis(mission.legs[activeWaypointIndex].startUtc)) /
+                (asMillis(mission.legs[activeWaypointIndex].endUtc) -
+                  asMillis(mission.legs[activeWaypointIndex].startUtc))
+              ));
+          const routeProgress = timestamp < start
+            ? 0
+            : timestamp >= end
+              ? 100
+              : waypointProgress[activeWaypointIndex] +
+              (waypointProgress[interpolationWaypointIndex] - waypointProgress[activeWaypointIndex]) * legProgress;
 
-          const distance = routeLength * (progress / 100);
+          inner.style.setProperty('--mission-progress', `${routeProgress}%`);
+          plane.setAttribute('aria-label', `${Math.round(timeProgress * 100)}% completed`);
+          routePath.setAttribute('stroke-dasharray', `${routeProgress} 100`);
+
+          const distance = routeLength * (routeProgress / 100);
           const point = routePath.getPointAtLength(distance);
           const before = routePath.getPointAtLength(Math.max(0, distance - 0.1));
           const after = routePath.getPointAtLength(Math.min(routeLength, distance + 0.1));
@@ -7253,22 +7306,24 @@
           plane.style.left = `${point.x}%`;
           plane.style.top = `${point.y}%`;
           plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
-          const activeWaypointIndex = progress >= 100
+          const nextWaypointIndex = timestamp >= end
             ? -1
-            : waypointProgress.findIndex(waypointPosition => waypointPosition >= progress);
+            : waypointProgress.findIndex((waypointPosition, index) => (
+                waypointPosition >= routeProgress && index >= activeWaypointIndex
+              ));
           waypoints.forEach((waypoint, index) => {
-            waypoint.classList.toggle('complete', progress >= 100 || index < activeWaypointIndex);
-            waypoint.classList.toggle('active', index === activeWaypointIndex);
+            waypoint.classList.toggle(
+              'complete',
+              timestamp >= end || (nextWaypointIndex >= 0 && index < nextWaypointIndex)
+            );
+            waypoint.classList.toggle('active', index === nextWaypointIndex);
           });
         };
-        updateRouteProgress(percentage);
+        updateRouteProgress(timestamp);
 
         document.getElementById('xmas-preview-slider').addEventListener('input', event => {
           previewTime = Number(event.target.value);
-          const missionStart = asMillis(mission.startUtc);
-          const missionEnd = asMillis(mission.endUtc);
-          const progress = Math.round(Math.min(1, Math.max(0, (previewTime - missionStart) / (missionEnd - missionStart))) * 100);
-          updateRouteProgress(progress);
+          updateRouteProgress(previewTime);
           document.getElementById('xmas-preview-label').textContent = `${formatUtc(new Date(previewTime).toISOString())} · ${formatEet(new Date(previewTime).toISOString())}`;
           trackContent.querySelector('.xmas-overview-grid').previousElementSibling.querySelector('.flight-path-status').textContent = 'Preview mode';
         });
@@ -7321,21 +7376,25 @@
 
       function setMission(id) {
         selectedMissionId = id;
+        automaticMissionSelection = false;
         previewTime = null;
         render();
       }
 
       function syncFromData() {
         const stored = window.CyberLifeData?.xmasMissions;
-        if (window.CyberLifeData?.xmasMissionScheduleVersion === 1 && Array.isArray(stored) && stored.length) {
+        if (window.CyberLifeData?.xmasMissionScheduleVersion === 3 && Array.isArray(stored) && stored.length) {
           missions = stored;
         } else {
           missions = structuredClone(defaults);
           if (window.CyberLifeData) {
             window.CyberLifeData.xmasMissions = structuredClone(defaults);
-            window.CyberLifeData.xmasMissionScheduleVersion = 1;
+            window.CyberLifeData.xmasMissionScheduleVersion = 3;
             window.cyberLifeAutoSave?.scheduleAutoSave();
           }
+        }
+        if (automaticMissionSelection) {
+          selectedMissionId = missionIdForTime(Date.now());
         }
         render();
       }
@@ -7343,9 +7402,19 @@
       trackSelector.addEventListener('change', () => setMission(trackSelector.value));
       window.xmasMissionView = { render, syncFromData, getMissions: () => structuredClone(missions) };
       render();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && previewTime === null) renderTrack();
+      });
       setInterval(() => {
         const trackVisible = !document.getElementById('view-xmas-flight-path').hidden;
         const planningVisible = !document.getElementById('view-xmas-flight-plans').hidden;
+        if (automaticMissionSelection && previewTime === null) {
+          const currentMissionId = missionIdForTime(Date.now());
+          if (currentMissionId && currentMissionId !== selectedMissionId) {
+            selectedMissionId = currentMissionId;
+            render();
+          }
+        }
         if (trackVisible && previewTime === null) renderTrack();
         if (planningVisible) renderPlanning();
       }, 30000);

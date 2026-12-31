@@ -1,8 +1,9 @@
-const CACHE_NAME = 'cyberlife-v8';
+const CACHE_NAME = 'cyberlife-v11';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './Sounds/startup.mp3',
   './favicon.ico',
   './Images/icon-32.png',
   './Images/icon-192.png',

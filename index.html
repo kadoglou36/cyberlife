@@ -12120,6 +12120,36 @@
 
       window.appLogView = { render };
     })();
+
+    (function () {
+      const startupSound = new Audio('./Sounds/startup.mp3');
+      let playbackPending = false;
+      let playbackStarted = false;
+
+      function playStartupSound() {
+        if (playbackPending || playbackStarted) return;
+        playbackPending = true;
+        startupSound.play().then(() => {
+          playbackPending = false;
+          playbackStarted = true;
+        }).catch(error => {
+          playbackPending = false;
+          if (error.name === 'NotAllowedError') {
+            const retryOnInteraction = () => {
+              document.removeEventListener('pointerdown', retryOnInteraction);
+              document.removeEventListener('keydown', retryOnInteraction);
+              playStartupSound();
+            };
+            document.addEventListener('pointerdown', retryOnInteraction, { once: true });
+            document.addEventListener('keydown', retryOnInteraction, { once: true });
+            return;
+          }
+          console.error('Startup sound playback failed:', error);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', playStartupSound, { once: true });
+    })();
   </script>
 </body>
 

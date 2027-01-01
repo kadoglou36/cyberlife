@@ -1833,7 +1833,148 @@
       margin-top: 1rem
     }
 
+    #maintenance-pin-dialog {
+      width: min(390px, calc(100vw - 2rem))
+    }
+
+    #maintenance-pin-dialog[open] {
+      position: fixed;
+      top: calc(3.75rem + env(safe-area-inset-top, 0px));
+      right: 0;
+      bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 1.25rem;
+      border: 0;
+      border-radius: 0;
+      overflow-y: auto;
+      background: #fff;
+      box-shadow: none
+    }
+
+    #maintenance-pin-dialog::backdrop {
+      background: transparent
+    }
+
+    #maintenance-pin-dialog > form {
+      width: min(390px, 100%);
+      margin: auto
+    }
+
+    #maintenance-pin-dialog h2,
+    #maintenance-pin-dialog #maintenance-pin-instructions {
+      text-align: center
+    }
+
+    #maintenance-pin-dialog .diagram-field label {
+      text-align: center
+    }
+
+    #maintenance-pin-dialog .diagram-field input {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      letter-spacing: .35em;
+      text-align: center;
+      transition: border-color .16s ease, box-shadow .16s ease
+    }
+
+    #maintenance-pin-dialog .diagram-field input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, .16)
+    }
+
+    .maintenance-pin-keypad {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+      width: min(100%, 290px);
+      margin: .4rem auto 1rem;
+      padding: .8rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, .1)
+    }
+
+    .maintenance-pin-keypad button {
+      aspect-ratio: 1;
+      min-height: 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 50%;
+      background: #fff;
+      color: #111827;
+      font: inherit;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, .08);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease, border-color .12s ease
+    }
+
+    .maintenance-pin-keypad button:hover {
+      transform: translateY(-2px);
+      background: #f9fafb;
+      box-shadow: 0 5px 10px rgba(15, 23, 42, .12)
+    }
+
+    .maintenance-pin-keypad button:active {
+      transform: scale(.94);
+      background: #f3f4f6;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .1)
+    }
+
+    .maintenance-pin-keypad button[data-pin-key]:not([data-pin-key="clear"]):not([data-pin-key="backspace"]):active {
+      border-color: #15803d;
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(21, 128, 61, .35)
+    }
+
+    .maintenance-pin-keypad button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px #93c5fd, 0 2px 6px rgba(15, 23, 42, .08)
+    }
+
+    .maintenance-pin-keypad button:focus:not(:focus-visible) {
+      outline: none
+    }
+
+    .maintenance-pin-keypad button[data-pin-key="clear"] {
+      border-color: #e5e7eb;
+      background: #f3f4f6;
+      color: #6b7280;
+      font-size: .82rem;
+      letter-spacing: .05em;
+      box-shadow: none
+    }
+
+    .maintenance-pin-keypad button[data-pin-key="backspace"] {
+      border-color: #b91c1c;
+      background: #dc2626;
+      color: #fff;
+      font-size: 1.35rem
+    }
+
     @media (max-width: 900px) {
+      .maintenance-pin-keypad {
+        display: grid
+      }
+
       #view-development-homestead .home-content {
         padding: 1rem .65rem
       }
@@ -2235,24 +2376,6 @@
 
     .ch-cancel {
       background: #ef4444
-    }
-
-    /* Report page textarea styling */
-    #report-textarea {
-      border: 1px solid #e5e7eb !important;
-      border-radius: 8px;
-      padding: 1rem !important;
-      font-family: 'Courier New', monospace;
-      font-size: .95rem;
-      resize: none;
-      background: #fafafa;
-      line-height: 1.6
-    }
-
-    #report-textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .1)
     }
 
     .report-category {
@@ -3193,7 +3316,7 @@
       }
 
       #maintenance-btn {
-        grid-column: auto
+        grid-column: 5
       }
 
       .main {
@@ -3337,13 +3460,15 @@
       }
 
       .app-footer {
-        display: grid;
-        grid-template-columns: auto auto;
-        justify-content: center;
-        gap: .15rem .75rem;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: .3rem .75rem;
         min-height: 40px;
         padding: .4rem .65rem calc(.4rem + env(safe-area-inset-bottom, 0));
-        font-size: .7rem
+        font-size: .7rem;
+        text-align: left;
+        white-space: nowrap
       }
 
       .app-footer .footer-divider,
@@ -3351,8 +3476,21 @@
         display: none
       }
 
-      .app-footer-build,
+      .app-footer>strong {
+        order: 1
+      }
+
+      .app-footer-build {
+        order: 2;
+        margin-left: 0
+      }
+
+      .app-footer-company {
+        order: 3
+      }
+
       .app-footer-copyright {
+        order: 4;
         margin-left: 0
       }
     }
@@ -3390,6 +3528,42 @@
     </div>
   </div>
 
+  <dialog id="maintenance-pin-dialog" class="diagram-dialog" aria-labelledby="maintenance-pin-title">
+    <form id="maintenance-pin-form">
+      <h2 id="maintenance-pin-title">Maintenance PIN</h2>
+      <p id="maintenance-pin-instructions" style="color:#6b7280;margin:0 0 1rem"></p>
+      <div class="diagram-field">
+        <label for="maintenance-pin-input">PIN</label>
+        <input id="maintenance-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4,12}"
+          minlength="4" maxlength="12" autocomplete="off" required>
+      </div>
+      <div class="diagram-field" id="maintenance-pin-confirm-wrap">
+        <label for="maintenance-pin-confirm">Confirm PIN</label>
+        <input id="maintenance-pin-confirm" type="password" inputmode="numeric" pattern="[0-9]{4,12}"
+          minlength="4" maxlength="12" autocomplete="off" required>
+      </div>
+      <div id="maintenance-pin-keypad" class="maintenance-pin-keypad" role="group" aria-label="PIN number pad">
+        <button type="button" data-pin-key="1">1</button>
+        <button type="button" data-pin-key="2">2</button>
+        <button type="button" data-pin-key="3">3</button>
+        <button type="button" data-pin-key="4">4</button>
+        <button type="button" data-pin-key="5">5</button>
+        <button type="button" data-pin-key="6">6</button>
+        <button type="button" data-pin-key="7">7</button>
+        <button type="button" data-pin-key="8">8</button>
+        <button type="button" data-pin-key="9">9</button>
+        <button type="button" data-pin-key="clear" aria-label="Clear PIN">C</button>
+        <button type="button" data-pin-key="0">0</button>
+        <button type="button" data-pin-key="backspace" aria-label="Delete last digit">⌫</button>
+      </div>
+      <div id="maintenance-pin-error" role="alert" style="color:#b91c1c;margin-bottom:.75rem" hidden></div>
+      <div class="diagram-dialog-actions">
+        <button class="cal-btn" type="button" id="maintenance-pin-cancel">Cancel</button>
+        <button class="cal-btn cal-btn--blue" type="submit" id="maintenance-pin-submit">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="app-container">
   <header class="topbar">
     <nav class="nav" aria-label="Main navigation">
@@ -3397,7 +3571,6 @@
       <button class="btn" type="button" id="menu-announcements">🚀 AI Suite 4 DEV</button>
 
       <span class="spacer"></span>
-      <button class="btn" type="button" id="btn-report" style="margin-left:0.5rem">📄 Report</button>
       <button id="maintenance-btn"
         style="background:#ef4444;border:1px solid #dc2626;border-radius:8px;padding:.45rem .8rem;cursor:pointer;color:#fff;font-weight:700;margin-left:0.5rem;">🔧 Maintenance</button>
     </nav>
@@ -3673,15 +3846,6 @@
         </div>
       </div>
 
-      <div class="calendar" aria-label="In development announcements">
-        <div class="cal-header">
-          <div class="cal-title" style="margin-right:0">🛠️ In development</div>
-        </div>
-        <div class="home-content" style="text-align:center;color:var(--muted)">
-          No other announcements in development yet.
-        </div>
-      </div>
-
       <div class="calendar" aria-label="Completed announcements" style="margin-top:1.5rem">
         <div class="cal-header">
           <div class="cal-title" style="margin-right:0">✅ Complete</div>
@@ -3693,15 +3857,6 @@
               <small id="maintenance-commit-status" style="color:#9ca3af">Loaded automatically from GitHub commits.</small>
             </div>
             <div style="display:flex;align-items:center;gap:.5rem">
-              <label for="maintenance-commit-limit" style="color:#6b7280;font-size:.85rem">Show</label>
-              <select id="maintenance-commit-limit"
-                style="border:1px solid #d1d5db;border-radius:6px;padding:.45rem;background:#fff;color:#111827">
-                <option value="5">5</option>
-                <option value="10">10</option>
-                <option value="20">20</option>
-                <option value="50">50</option>
-                <option value="all">All</option>
-              </select>
               <button type="button" class="cal-btn" id="maintenance-commit-refresh">↻ Refresh</button>
             </div>
           </div>
@@ -3914,20 +4069,6 @@
               <tbody id="airupdate-tbody"></tbody>
             </table>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Report Page View -->
-    <section id="view-report" class="view" hidden>
-      <div class="calendar" style="padding:0" aria-label="Report">
-        <div class="cal-header">
-          <div class="cal-title" style="margin-right:0">📄 Report</div>
-          <button class="cal-btn cal-btn--green" type="button" id="report-save-btn">💾 Save</button>
-        </div>
-        <div style="padding:1rem;height:calc(100vh - 180px)">
-          <textarea id="report-textarea"
-            style="width:100%;height:100%;border:1px solid #e5e7eb;border-radius:8px;padding:1rem;font-family:'Courier New',monospace;font-size:.95rem;resize:none;background:#fafafa;line-height:1.6"></textarea>
         </div>
       </div>
     </section>
@@ -5499,7 +5640,7 @@
   <footer class="app-footer" id="app-footer">
     <strong>AI Suite 3 · Version <span id="about-application-version">—</span></strong>
     <span class="footer-divider" aria-hidden="true">•</span>
-    <span>AI Homestead Company</span>
+    <span class="app-footer-company">AI Homestead Company</span>
     <span class="app-footer-build" id="app-footer-build" hidden>Build <span id="app-footer-build-id">—</span><span
         id="app-footer-build-check" class="app-footer-build-check" aria-hidden="true"></span></span>
     <span class="app-footer-owner">Vangelis Kadoglou · ID 152400</span>
@@ -5697,6 +5838,8 @@
     (function () {
       const handlers = new Map();
       let isApplying = false;
+      let maintenanceUnlocked = false;
+      let maintenanceReturnRoute = 'main';
 
       function canonicalRoute(route) {
         const normalized = String(route || '')
@@ -5704,6 +5847,10 @@
           .replace(/^\/+|\/+$/g, '');
 
         if (!normalized || normalized === 'main') return 'main';
+        if (normalized === 'maintenance' || normalized === 'main/maintenance' ||
+          normalized === 'homestead/maintenance' || normalized === 'main/homestead/maintenance') {
+          return 'main/maintenance';
+        }
         if (normalized === 'homestead') return 'main/homestead';
         if (normalized === 'main/homestead') return normalized;
         if (normalized.startsWith('main/homestead/')) return normalized;
@@ -5725,6 +5872,10 @@
       function write(route, replace = false) {
         if (isApplying) return;
         const canonical = canonicalRoute(route);
+        if (canonical === 'main/maintenance') {
+          const currentRoute = routeFromHash();
+          if (currentRoute !== canonical) maintenanceReturnRoute = currentRoute;
+        }
         const hash = `#/${canonical.split('/').map(encodeURIComponent).join('/')}`;
         if (location.hash === hash) return;
         if (replace) {
@@ -5736,6 +5887,10 @@
 
       function apply() {
         const route = routeFromHash();
+        if (route !== 'main/maintenance') {
+          window.cancelMaintenancePinPrompt?.();
+          window.CyberLifeRouter?.lockMaintenance?.();
+        }
         isApplying = true;
         try {
           const handler = handlers.get(route);
@@ -5755,7 +5910,19 @@
         register(route, handler) {
           handlers.set(canonicalRoute(route), handler);
         },
-        write
+        write,
+        returnFromMaintenance() {
+          write(maintenanceReturnRoute);
+        },
+        unlockMaintenance() {
+          maintenanceUnlocked = true;
+        },
+        lockMaintenance() {
+          maintenanceUnlocked = false;
+        },
+        isMaintenanceUnlocked() {
+          return maintenanceUnlocked;
+        }
       };
       window.addEventListener('hashchange', apply);
     })();
@@ -5764,15 +5931,162 @@
 
     // Menu click behavior (instead of hover)
     document.addEventListener('DOMContentLoaded', function () {
-      // Maintenance button - show Maintenance view
+      const maintenancePinDialog = document.getElementById('maintenance-pin-dialog');
+      const maintenancePinForm = document.getElementById('maintenance-pin-form');
+      const maintenancePinInput = document.getElementById('maintenance-pin-input');
+      const maintenancePinConfirm = document.getElementById('maintenance-pin-confirm');
+      const maintenancePinConfirmWrap = document.getElementById('maintenance-pin-confirm-wrap');
+      const maintenancePinKeypad = document.getElementById('maintenance-pin-keypad');
+      const maintenancePinInstructions = document.getElementById('maintenance-pin-instructions');
+      const maintenancePinError = document.getElementById('maintenance-pin-error');
+      const maintenancePinSubmit = document.getElementById('maintenance-pin-submit');
+      const maintenancePinCancel = document.getElementById('maintenance-pin-cancel');
+      let maintenancePinResolver = null;
+      let maintenancePinPromise = null;
+      let activeMaintenancePinInput = maintenancePinInput;
+
+      function updateMaintenancePinInputMode() {
+        const useNumpad = window.matchMedia('(max-width: 900px)').matches;
+        [maintenancePinInput, maintenancePinConfirm].forEach(input => {
+          input.readOnly = useNumpad;
+          input.inputMode = useNumpad ? 'none' : 'numeric';
+        });
+      }
+
+      maintenancePinInput.addEventListener('focus', () => { activeMaintenancePinInput = maintenancePinInput; });
+      maintenancePinConfirm.addEventListener('focus', () => { activeMaintenancePinInput = maintenancePinConfirm; });
+      function handleMaintenancePinKey(button) {
+        const key = button.dataset.pinKey;
+        if (key === 'clear') {
+          activeMaintenancePinInput.value = '';
+        } else if (key === 'backspace') {
+          activeMaintenancePinInput.value = activeMaintenancePinInput.value.slice(0, -1);
+        } else if (/^\d$/.test(key) && activeMaintenancePinInput.value.length < 12) {
+          activeMaintenancePinInput.value += key;
+        }
+        activeMaintenancePinInput.dispatchEvent(new Event('input', { bubbles: true }));
+        activeMaintenancePinInput.focus();
+      }
+
+      maintenancePinKeypad.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !(event.target instanceof Element)) return;
+        const button = event.target.closest('button[data-pin-key]');
+        if (!button) return;
+        event.preventDefault();
+        handleMaintenancePinKey(button);
+      });
+
+      maintenancePinKeypad.addEventListener('click', event => {
+        if (window.PointerEvent && event.detail !== 0) return;
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest('button[data-pin-key]');
+        if (button) handleMaintenancePinKey(button);
+      });
+      window.addEventListener('resize', updateMaintenancePinInputMode);
+
+      function finishMaintenancePinDialog(allowed) {
+        if (!maintenancePinResolver) return;
+        const resolve = maintenancePinResolver;
+        maintenancePinResolver = null;
+        maintenancePinPromise = null;
+        maintenancePinDialog.close();
+        maintenancePinForm.reset();
+        resolve(allowed);
+      }
+
+      function toHex(bytes) {
+        return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function hashMaintenancePin(pin, salt) {
+        if (!window.crypto?.subtle || !window.crypto?.getRandomValues) {
+          throw new Error('PIN verification is unavailable in this browser.');
+        }
+        const pinSalt = salt || toHex(window.crypto.getRandomValues(new Uint8Array(16)));
+        const digest = await window.crypto.subtle.digest(
+          'SHA-256',
+          new TextEncoder().encode(`${pinSalt}:${pin}`)
+        );
+        return `v1:${pinSalt}:${toHex(new Uint8Array(digest))}`;
+      }
+
+      function requestMaintenancePin() {
+        if (maintenancePinPromise) return maintenancePinPromise;
+
+        const storedPin = window.CyberLifeData?.maintenancePinHash;
+        const isFirstUse = !storedPin;
+        maintenancePinInstructions.textContent = isFirstUse
+          ? 'Create a 4–12 digit PIN. It will be saved in the private database.'
+          : 'Enter the PIN to open Maintenance.';
+        maintenancePinConfirmWrap.hidden = !isFirstUse;
+        maintenancePinConfirm.required = isFirstUse;
+        maintenancePinSubmit.textContent = isFirstUse ? 'Set PIN' : 'Unlock';
+        maintenancePinError.hidden = true;
+        maintenancePinError.textContent = '';
+        activeMaintenancePinInput = maintenancePinInput;
+        updateMaintenancePinInputMode();
+        maintenancePinDialog.show();
+        maintenancePinInput.focus();
+
+        maintenancePinPromise = new Promise(resolve => {
+          maintenancePinResolver = resolve;
+        });
+        return maintenancePinPromise;
+      }
+
+      maintenancePinForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        maintenancePinError.hidden = true;
+        maintenancePinError.textContent = '';
+
+        try {
+          const pin = maintenancePinInput.value;
+          if (maintenancePinConfirmWrap.hidden) {
+            const storedPin = window.CyberLifeData?.maintenancePinHash;
+            const [version, salt] = String(storedPin || '').split(':');
+            if (version !== 'v1' || !salt || await hashMaintenancePin(pin, salt) !== storedPin) {
+              maintenancePinError.textContent = 'Incorrect PIN.';
+              maintenancePinError.hidden = false;
+              maintenancePinInput.select();
+              return;
+            }
+          } else {
+            if (pin !== maintenancePinConfirm.value) {
+              maintenancePinError.textContent = 'The PINs do not match.';
+              maintenancePinError.hidden = false;
+              maintenancePinConfirm.select();
+              return;
+            }
+            const previousPinHash = window.CyberLifeData.maintenancePinHash;
+            const nextPinHash = await hashMaintenancePin(pin);
+            try {
+              if (!window.CyberLifeSystem?.flushAutoSave || !window.CyberLifeSystem.autoSave) {
+                throw new Error('Database saving is unavailable.');
+              }
+              window.CyberLifeData.maintenancePinHash = nextPinHash;
+              window.CyberLifeSystem.autoSave();
+              await window.CyberLifeSystem.flushAutoSave();
+            } catch (error) {
+              window.CyberLifeData.maintenancePinHash = previousPinHash;
+              throw error;
+            }
+          }
+          finishMaintenancePinDialog(true);
+        } catch (error) {
+          maintenancePinError.textContent = `Could not verify or save the PIN. ${error.message}`;
+          maintenancePinError.hidden = false;
+        }
+      });
+
+      maintenancePinCancel.addEventListener('click', () => finishMaintenancePinDialog(false));
+      maintenancePinDialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        finishMaintenancePinDialog(false);
+      });
+      window.requestMaintenancePin = requestMaintenancePin;
+      window.cancelMaintenancePinPrompt = () => finishMaintenancePinDialog(false);
+
       document.getElementById('maintenance-btn').addEventListener('click', function () {
-        // Hide all views consistently using .hidden property
-        document.querySelectorAll('section.view').forEach(v => v.hidden = true);
-        document.getElementById('view-maintenance').hidden = false;
-        if (!window.CyberLifeData) window.CyberLifeData = {};
-        window.CyberLifeData.currentView = 'maintenance';
-        window.cyberLifeAutoSave?.scheduleAutoSave();
-        void window.loadMaintenanceCommitLog?.();
         window.CyberLifeRouter?.write('maintenance');
       });
 
@@ -5852,8 +6166,7 @@
         // 🏢 Company
         company: [],
 
-        // 📄 Report
-        report: '',
+        maintenancePinHash: '',
         cyberLifeReports: [],
 
         // ⏰ Work Time
@@ -6006,7 +6319,9 @@
             if (value.crewCyber) window.CyberLifeData.crewCyber = value.crewCyber;
             if (value.crewHome) window.CyberLifeData.crewHome = value.crewHome;
             if (value.company) window.CyberLifeData.company = value.company;
-            if (typeof value.report === 'string') window.CyberLifeData.report = value.report;
+            if (typeof value.maintenancePinHash === 'string') {
+              window.CyberLifeData.maintenancePinHash = value.maintenancePinHash;
+            }
             if (value.airosStatus) window.CyberLifeData.airosStatus = value.airosStatus;
             if (value.airosUpdates) window.CyberLifeData.airosUpdates = value.airosUpdates;
             if (typeof value.currentView === 'string') window.CyberLifeData.currentView = value.currentView;
@@ -6125,13 +6440,9 @@
       function renderMaintenanceCommitLog() {
         const list = document.getElementById('maintenance-commit-list');
         const status = document.getElementById('maintenance-commit-status');
-        const limitSelector = document.getElementById('maintenance-commit-limit');
-        if (!list || !status || !limitSelector) return;
+        if (!list || !status) return;
 
-        const limit = limitSelector.value === 'all'
-          ? maintenanceCommits.length
-          : Number.parseInt(limitSelector.value, 10);
-        const visibleCommits = maintenanceCommits.slice(0, limit);
+        const visibleCommits = maintenanceCommits.slice(0, 5);
 
         if (!visibleCommits.length) {
           list.innerHTML = '<p style="margin:0;padding:1rem;text-align:center;color:#6b7280;background:#f9fafb;border-radius:8px">No commits found.</p>';
@@ -6168,12 +6479,7 @@
             </article>
           `;
         }).join('');
-        const total = maintenanceCommits.length;
-        const shown = visibleCommits.length;
-        const countText = limitSelector.value === 'all' || shown === total
-          ? `Showing all ${total}`
-          : `Showing ${shown} of ${total}`;
-        status.textContent = `${countText} commits • Synced ${formatCommitDate(new Date().toISOString())}`;
+        status.textContent = `Showing ${visibleCommits.length} latest commits • Synced ${formatCommitDate(new Date().toISOString())}`;
         status.style.color = '#6b7280';
       }
 
@@ -6196,23 +6502,16 @@
           const token = getStoredToken();
           if (token) headers.Authorization = `token ${token}`;
 
-          maintenanceCommits = [];
-          let page = 1;
-          while (true) {
-            const response = await fetch(
-              `https://api.github.com/repos/${GITHUB_OWNER}/${APP_REPOSITORY}/commits?per_page=100&page=${page}&t=${Date.now()}`,
-              { cache: 'no-store', headers }
-            );
-            if (!response.ok) {
-              throw new Error(`GitHub returned ${response.status} ${response.statusText}`);
-            }
-
-            const pageCommits = await response.json();
-            if (!Array.isArray(pageCommits)) throw new Error('GitHub returned an invalid commit list.');
-            maintenanceCommits.push(...pageCommits);
-            if (pageCommits.length < 100) break;
-            page += 1;
+          const response = await fetch(
+            `https://api.github.com/repos/${GITHUB_OWNER}/${APP_REPOSITORY}/commits?per_page=5&page=1&t=${Date.now()}`,
+            { cache: 'no-store', headers }
+          );
+          if (!response.ok) {
+            throw new Error(`GitHub returned ${response.status} ${response.statusText}`);
           }
+          const latestCommits = await response.json();
+          if (!Array.isArray(latestCommits)) throw new Error('GitHub returned an invalid commit list.');
+          maintenanceCommits = latestCommits.slice(0, 5);
           renderMaintenanceCommitLog();
         } catch (error) {
           console.error('Failed to load CyberLife commit history:', error);
@@ -6263,7 +6562,11 @@
         const data = decoded ? JSON.parse(decoded) : {};
         window.appData = data;
         window.refreshStartupSoundSetting?.();
-        if (window.DEBUG_MODE) console.log('✅ appData loaded from GitHub', data);
+        if (window.DEBUG_MODE) {
+          const debugData = { ...data };
+          delete debugData.maintenancePinHash;
+          console.log('✅ appData loaded from GitHub', debugData);
+        }
         return data;
       }
 
@@ -6466,7 +6769,6 @@
       window.loadMaintenanceCommitLog = loadMaintenanceCommitLog;
 
       document.getElementById('maintenance-commit-refresh')?.addEventListener('click', loadMaintenanceCommitLog);
-      document.getElementById('maintenance-commit-limit')?.addEventListener('change', renderMaintenanceCommitLog);
       setInterval(() => {
         const announcementsView = document.getElementById('view-announcements');
         if (announcementsView && !announcementsView.hidden && document.visibilityState === 'visible') {
@@ -8260,8 +8562,6 @@
         viewWorkTime && (viewWorkTime.hidden = true);
         const viewMaintenance = document.getElementById('view-maintenance');
         viewMaintenance && (viewMaintenance.hidden = true);
-        const viewReport = document.getElementById('view-report');
-        viewReport && (viewReport.hidden = true);
         const viewPopulation = document.getElementById('view-population');
         viewPopulation && (viewPopulation.hidden = true);
         const viewCompanyState = document.getElementById('view-company-state');
@@ -8561,9 +8861,23 @@
       window.CyberLifeRouter.register('servers-center', showServersCenter);
       window.CyberLifeRouter.register('development', showDevHomestead);
       window.CyberLifeRouter.register('fragile-transport', showFraggileTransport);
-      window.CyberLifeRouter.register('maintenance', () => {
+      window.CyberLifeRouter.register('main/maintenance', async () => {
+        if (!window.CyberLifeRouter.isMaintenanceUnlocked()) {
+          const allowed = await window.requestMaintenancePin?.();
+          if (!allowed) {
+            if (location.hash === '#/main/maintenance') {
+              window.CyberLifeRouter.returnFromMaintenance();
+            }
+            return;
+          }
+          window.CyberLifeRouter.unlockMaintenance();
+        }
         hideAll();
         document.getElementById('view-maintenance').hidden = false;
+        if (!window.CyberLifeData) window.CyberLifeData = {};
+        window.CyberLifeData.currentView = 'maintenance';
+        window.cyberLifeAutoSave?.scheduleAutoSave();
+        void window.loadMaintenanceCommitLog?.();
       });
 
       // Scroll over the calendar (main area) to change months (debounced for performance)
@@ -11644,43 +11958,6 @@
       render();
     })();
 
-    // Report Logic
-    (function () {
-      const btnReport = document.getElementById('btn-report');
-      const viewReport = document.getElementById('view-report');
-      const reportTextarea = document.getElementById('report-textarea');
-      const reportSaveBtn = document.getElementById('report-save-btn');
-
-      if (!btnReport || !viewReport) return;
-
-      function loadReport() {
-        if (!window.CyberLifeData) return '';
-        return window.CyberLifeData.report || '';
-      }
-
-      function showReport() {
-        reportTextarea.value = loadReport();
-        // Hide all views
-        document.querySelectorAll('.view').forEach(v => v.hidden = true);
-        // Close all menus
-        document.querySelectorAll('.menu').forEach(m => m.classList.remove('active'));
-        document.querySelectorAll('.submenu').forEach(s => s.classList.remove('active'));
-        viewReport.hidden = false;
-        window.CyberLifeRouter.write('report');
-      }
-
-      function saveReport() {
-        if (!window.CyberLifeData) window.CyberLifeData = {};
-        window.CyberLifeData.report = reportTextarea.value;
-        if (window.CyberLifeSystem) {
-          window.CyberLifeSystem.autoSave();
-        }
-      }
-
-      btnReport?.addEventListener('click', showReport);
-      reportSaveBtn?.addEventListener('click', saveReport);
-      window.CyberLifeRouter.register('report', showReport);
-    })();
   </script>
 
   <script>

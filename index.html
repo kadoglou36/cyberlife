@@ -6269,7 +6269,9 @@
     (function () {
       // Debounce autosave so rapid edits collapse into a single GitHub PUT
       let saveTimer = null;
-      function scheduleAutoSave() {
+      let workCalendarRevision = 0;
+      function scheduleAutoSave(changedSection) {
+        if (changedSection === 'workCalendar') workCalendarRevision += 1;
         window.CyberLifeData.metadata.lastSaved = new Date().toISOString();
         if (saveTimer) clearTimeout(saveTimer);
         saveTimer = setTimeout(() => {
@@ -6291,7 +6293,11 @@
       window.CyberLifeSystem = {
         autoSave: scheduleAutoSave,
         save: scheduleAutoSave,
-        flushAutoSave
+        flushAutoSave,
+        getWorkCalendarRevision: () => workCalendarRevision,
+        markWorkCalendarSaved(revision) {
+          if (revision === workCalendarRevision) workCalendarRevision = 0;
+        }
       };
 
       // Alias for compatibility
@@ -6570,8 +6576,8 @@
         return data;
       }
 
-      // Fetches the sha GitHub currently has on record for the database file (required for updates)
-      async function fetchLatestSHA(token) {
+      // Fetches the latest database content and sha for conflict-safe updates
+      async function fetchLatestFile(token) {
         const shaRes = await fetch(`${contentsApiUrl()}?t=${Date.now()}`, {
           cache: 'no-store',
           headers: {
@@ -6591,7 +6597,11 @@
         const shaFile = await shaRes.json();
         currentFileSHA = shaFile.sha;
         window.currentFileSHA = currentFileSHA;
-        return currentFileSHA;
+        const decoded = base64ToUtf8((shaFile.content || '').replace(/\n/g, ''));
+        return {
+          sha: currentFileSHA,
+          data: decoded ? JSON.parse(decoded) : {}
+        };
       }
 
       // Chain of pending saves so overlapping saveAppData() calls run one at a time,
@@ -6611,14 +6621,17 @@
         if (!token) throw new Error('No GitHub token available');
 
         try {
-          // Always fetch the latest sha right before PUT, in case the file changed since it was last loaded
-          const sha = await fetchLatestSHA(token);
+          const workCalendarRevision = window.CyberLifeSystem.getWorkCalendarRevision();
+          const latest = await fetchLatestFile(token);
+          if (workCalendarRevision === 0 && latest.data.workCalendar) {
+            window.CyberLifeData.workCalendar = latest.data.workCalendar;
+          }
 
           const content = utf8ToBase64(JSON.stringify(window.appData || {}, null, 2));
           const body = {
             message: `Update ${GITHUB_FILE_PATH} - ${new Date().toISOString()}`,
             content,
-            sha
+            sha: latest.sha
           };
 
           const res = await fetch(contentsApiUrl(), {
@@ -6651,6 +6664,7 @@
           const result = await res.json();
           currentFileSHA = result.content?.sha || currentFileSHA;
           window.currentFileSHA = currentFileSHA;
+          window.CyberLifeSystem.markWorkCalendarSaved(workCalendarRevision);
           if (window.DEBUG_MODE) console.log('✅ appData saved to GitHub');
           return result;
         } catch (err) {
@@ -12156,7 +12170,7 @@
           entries: Array.from(state.entries.values()),
           settings: state.settings
         };
-        window.CyberLifeSystem?.autoSave();
+        window.CyberLifeSystem?.autoSave('workCalendar');
       }
       function loadData() {
         const data = window.CyberLifeData?.workCalendar;
@@ -12226,7 +12240,15 @@
       el.moneyToggle.onclick         = ()=>{ state.moneyHidden = !state.moneyHidden; render(); };
 
       el.saveDayBtn.onclick = ()=>{
+        const selectedDate = el.workDateInput.value;
+        if (!selectedDate) {
+          alert('Επίλεξε ημερομηνία.');
+          el.workDateInput.focus();
+          return;
+        }
         const slots = slotsFromInputs();
+        state.selectedDate = selectedDate;
+        state.viewDate = fromDateKey(selectedDate);
         if (!slots.length) state.entries.delete(state.selectedDate);
         else state.entries.set(state.selectedDate,{
           date: state.selectedDate, slots,
@@ -12238,8 +12260,10 @@
         render();
       };
       el.deleteDayBtn.onclick = ()=>{
-        state.entries.delete(state.selectedDate);
+        const selectedDate = el.workDateInput.value || state.selectedDate;
+        state.entries.delete(selectedDate);
         saveData();
+        state.selectedDate = selectedDate;
         el.workModal.classList.remove('open');
         render();
       };
